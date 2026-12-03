@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Veclous Cloth Store - Product Requirements Document (PRD)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap');
+  :root { --ink:#1f2937; --muted:#4b5563; --accent:#8b5e3c; --border:#d1d5db; --bg:#f9fafb; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Inter', 'Noto Sans Arabic', sans-serif; color: var(--ink); line-height: 1.55; margin: 0; background: #fff; font-size: 11pt; }
+  .page { max-width: 1000px; margin: 0 auto; padding: 32px 40px; }
+  h1 { font-size: 26pt; margin: 0 0 8px; color: #111827; }
+  h2 { font-size: 16pt; margin: 28px 0 10px; color: var(--accent); border-bottom: 2px solid #e5e7eb; padding-bottom: 6px; page-break-after: avoid; }
+  h3 { font-size: 12.5pt; margin: 18px 0 8px; color: #374151; page-break-after: avoid; }
+  p, li { margin: 0 0 8px; }
+  ul, ol { margin: 6px 0 12px 20px; padding: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 10pt; page-break-inside: avoid; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; vertical-align: top; text-align: left; }
+  th { background: #f3f4f6; font-weight: 600; }
+  .muted { color: var(--muted); }
+  .cover { padding: 50px 40px 32px; border-bottom: 4px solid var(--accent); margin-bottom: 24px; }
+  .cover .subtitle { font-size: 14pt; color: var(--muted); margin-bottom: 20px; }
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin-top: 20px; font-size: 10.5pt; }
+  .meta-grid div { padding: 7px 0; border-bottom: 1px solid #eee; }
+  .label { font-weight: 600; color: #374151; display: inline-block; min-width: 150px; }
+  .bilingual { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 12px 0; }
+  .ar { direction: rtl; text-align: right; font-family: 'Noto Sans Arabic', 'Inter', sans-serif; }
+  .box { background: var(--bg); border: 1px solid #e5e7eb; border-left: 4px solid var(--accent); padding: 12px 14px; margin: 12px 0; border-radius: 4px; page-break-inside: avoid; }
+  .box.ar { background: var(--bg); border-left: 1px solid #e5e7eb; border-right: 4px solid var(--accent); }
+  .warn { border-left-color: #b45309; background: #fffbeb; }
+  .small { font-size: 9.5pt; color: var(--muted); }
+  .page-break { page-break-before: always; }
+  .toc li { margin-bottom: 4px; }
+  .sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 16px; }
+  .sig { border: 1px solid var(--border); padding: 14px; min-height: 140px; }
+  .sig-line { margin-top: 50px; border-top: 1px solid #6b7280; padding-top: 6px; font-size: 10pt; color: var(--muted); }
+  @page { size: A4; margin: 14mm 12mm; }
+  @media print { body { font-size: 10.5pt; } .page { max-width: none; padding: 0; } .cover { padding-top: 20px; } a { color: var(--ink); text-decoration: none; } }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="bilingual">
+    <div class="en">
+      <h1>Product Requirements Document (PRD)</h1>
+      <div class="subtitle">Veclous Cloth Store — E-Commerce Website</div>
+    </div>
+    <div class="ar">
+      <h1>وثيقة متطلبات المنتج (PRD)</h1>
+      <div class="subtitle">متجر فيكلوس للملابس — موقع تجارة إلكترونية</div>
+    </div>
+  </div>
+  <div class="meta-grid">
+    <div><span class="label">Project / المشروع:</span> Veclous Cloth Store</div>
+    <div><span class="label">Version / الإصدار:</span> 1.0</div>
+    <div><span class="label">Date / التاريخ:</span> December 3, 2026</div>
+    <div><span class="label">Prepared by / إعداد:</span> Development Team</div>
+    <div><span class="label">Target Audience / الجمهور:</span> Client / Customer</div>
+    <div><span class="label">Project Duration / المدة:</span> 10 Working Days</div>
+    <div><span class="label">Status / الحالة:</span> Draft for Review / مسودة للمراجعة</div>
+    <div><span class="label">Platform / المنصة:</span> Web (Desktop + Mobile Responsive)</div>
+  </div>
+  <div class="box warn small" style="margin-top:22px;">
+    <strong>Confidentiality / سرية المعلومات:</strong> This document contains project requirements and commercial terms intended for the named client. Distribution should be limited to authorized stakeholders. / تحتوي هذه الوثيقة على متطلبات المشروع والشروط التجارية المخصصة للعميل، ويجب قصر مشاركتها على الأطراف المخولة.
+  </div>
+</div>
+
+<div class="page">
+  <h2>Table of Contents / جدول المحتويات</h2>
+  <ol class="toc">
+    <li>Executive Summary / الملخص التنفيذي</li>
+    <li>Project Overview & Goals / نظرة عامة على المشروع والأهداف</li>
+    <li>Scope & Assumptions / النطاق والافتراضات</li>
+    <li>Functional Requirements / المتطلبات الوظيفية</li>
+    <li>Non-Functional Requirements / المتطلبات غير الوظيفية</li>
+    <li>10-Day Project Timeline / الجدول الزمني لمدة 10 أيام</li>
+    <li>Hosting & Launching Plan / خطة الاستضافة والإطلاق</li>
+    <li>Policies, Terms & Work Contract / السياسات والشروط وعقد العمل</li>
+    <li>Acceptance & Sign-off / الاعتماد والتوقيع</li>
+  </ol>
+
+  <h2>1. Executive Summary / الملخص التنفيذي</h2>
+  <div class="bilingual">
+    <div class="en">
+      <p>Veclous Cloth Store is a modern, responsive e-commerce website for selling clothing products online in Egypt (EGP). The platform provides customers with a smooth shopping experience from browsing to checkout, while giving the store owner an admin dashboard to manage products, categories, orders, and customers.</p>
+      <p>The proposed solution is built on <strong>Next.js</strong> with a <strong>PostgreSQL</strong> database, supporting English and Arabic (RTL), secure user accounts, cart and checkout, manual payment methods suitable for the local market, and a practical free/low-cost hosting plan for the initial launch.</p>
+    </div>
+    <div class="ar">
+      <p>متجر فيكلوس للملابس هو موقع تجارة إلكترونية حديث ومتجاوب لبيع منتجات الملابس عبر الإنترنت في مصر (بالجنيه المصري). يوفر النظام تجربة تسوق سلسة للعميل من تصفح المنتجات حتى إتمام الطلب، كما يوفر لصاحب المتجر لوحة تحكم لإدارة المنتجات والفئات والطلبات والعملاء.</p>
+      <p>يعتمد الحل المقترح على تقنية <strong>Next.js</strong> مع قاعدة بيانات <strong>PostgreSQL</strong>، ويدعم اللغتين العربية (من اليمين إلى اليسار) والإنجليزية، مع حسابات مستخدمين آمنة، وسلة تسوق، وإتمام طلب، وطرق دفع يدوية مناسبة للسوق المحلي، بالإضافة إلى خطة استضافة مجانية/منخفضة التكلفة للإطلاق الأولي.</p>
+    </div>
+  </div>
+
+  <h2>2. Project Overview & Goals / نظرة عامة على المشروع والأهداف</h2>
+  <div class="bilingual">
+    <div class="en">
+      <h3>Business Goals</h3>
+      <ul>
+        <li>Launch a professional online clothing store with a clear brand identity.</li>
+        <li>Enable customers to discover products, place orders, and track purchases easily.</li>
+        <li>Provide admin tools to manage catalog and order operations efficiently.</li>
+        <li>Support local market needs: EGP pricing, Arabic/English, and local manual payment channels.</li>
+        <li>Deploy on a reliable hosting setup with minimal initial cost.</li>
+      </ul>
+      <h3>Target Users</h3>
+      <ul>
+        <li><strong>Customers:</strong> browse, search, buy, review, save wishlist, manage account/orders.</li>
+        <li><strong>Store Admin/Owner:</strong> manage products, categories, orders, payment verification, and store operations.</li>
+      </ul>
+    </div>
+    <div class="ar">
+      <h3>أهداف العمل</h3>
+      <ul>
+        <li>إطلاق متجر ملابس إلكتروني احترافي بهوية علامة تجارية واضحة.</li>
+        <li>تمكين العملاء من اكتشاف المنتجات وإتمام الطلبات ومتابعة مشترياتهم بسهولة.</li>
+        <li>توفير أدوات إدارية لإدارة الكتالوج والطلبات بكفاءة.</li>
+        <li>دعم احتياجات السوق المحلي: التسعير بالجنيه المصري، العربية/الإنجليزية، وطرق دفع محلية يدوية.</li>
+        <li>النشر على بيئة استضافة موثوقة بأقل تكلفة مبدئية.</li>
+      </ul>
+      <h3>المستخدمون المستهدفون</h3>
+      <ul>
+        <li><strong>العملاء:</strong> تصفح، بحث، شراء، تقييم، حفظ المفضلة، إدارة الحساب والطلبات.</li>
+        <li><strong>مدير/مالك المتجر:</strong> إدارة المنتجات والفئات والطلبات والتحقق من الدفع وعمليات المتجر.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Technology Summary / ملخص التقنيات</h3>
+  <table>
+    <tr><th>Layer / الطبقة</th><th>Technology / التقنية</th><th>Purpose / الاستخدام</th></tr>
+    <tr><td>Frontend</td><td>Next.js 14 (App Router), React, TypeScript, Tailwind CSS</td><td>Responsive storefront and admin UI / واجهة متجر ولوحة تحكم متجاوبة</td></tr>
+    <tr><td>Backend/API</td><td>Next.js Route Handlers, Zod validation</td><td>Business logic, validation, secure endpoints / منطق الأعمال والتحقق ونقاط API</td></tr>
+    <tr><td>Database</td><td>PostgreSQL + Prisma ORM</td><td>Products, users, orders, reviews, wishlist / تخزين البيانات</td></tr>
+    <tr><td>Auth</td><td>JWT session cookie + bcrypt password hashing</td><td>Secure login and role-based access / تسجيل دخول آمن وصلاحيات</td></tr>
+    <tr><td>State</td><td>Zustand (persisted cart)</td><td>Client cart persistence / حفظ سلة التسوق</td></tr>
+    <tr><td>i18n</td><td>EN/AR locale, RTL support</td><td>Bilingual customer experience / تجربة ثنائية اللغة</td></tr>
+  </table>
+</div>
+
+<div class="page">
+  <h2>3. Scope & Assumptions / النطاق والافتراضات</h2>
+  <div class="bilingual">
+    <div class="en">
+      <h3>In Scope / ما يدخل في النطاق</h3>
+      <ul>
+        <li>Responsive storefront (home, products, categories, product details).</li>
+        <li>Customer registration/login, profile, addresses, order history, wishlist, reviews.</li>
+        <li>Cart and checkout with local manual payment methods: InstaPay, Vodafone Cash, Etisalat Cash, Cash on Delivery (COD).</li>
+        <li>Admin dashboard for products, categories, orders, and payment/order status management.</li>
+        <li>Bilingual customer interface (English/Arabic with RTL) and seeded demo catalog.</li>
+        <li>Hosting configuration, deployment, basic launch verification, and handover.</li>
+      </ul>
+      <h3>Out of Scope / ما لا يدخل في النطاق</h3>
+      <ul>
+        <li>Automated payment gateway integration (e.g., Stripe/PayPal/local gateway APIs) and webhooks.</li>
+        <li>Real email/SMS notification service or newsletter campaign backend.</li>
+        <li>Mobile native apps, custom shipping carrier APIs, discount/coupon engine, multi-vendor marketplace.</li>
+        <li>Legal registration of the business, tax filing, and content rights clearance.</li>
+      </ul>
+      <h3>Client Responsibilities / مسؤوليات العميل</h3>
+      <ul>
+        <li>Provide final brand assets (logo, colors, product photos, descriptions, prices).</li>
+        <li>Provide real payment wallet/Instapay details and confirm payout process.</li>
+        <li>Provide domain name/DNS access and hosting account access if required.</li>
+        <li>Review and approve content and design within 1 working day during the timeline.</li>
+      </ul>
+    </div>
+    <div class="ar">
+      <h3>ما يدخل في النطاق</h3>
+      <ul>
+        <li>واجهة متجر متجاوبة (الرئيسية، المنتجات، الفئات، صفحة المنتج).</li>
+        <li>تسجيل/دخول العملاء، الملف الشخصي، العناوين، سجل الطلبات، المفضلة، والتقييمات.</li>
+        <li>سلة تسوق وإتمام طلب بطرق دفع محلية يدوية: إنستاباي، فودافون كاش، اتصالات كاش، الدفع عند الاستلام.</li>
+        <li>لوحة تحكم إدارية للمنتجات والفئات والطلبات وإدارة حالات الدفع والطلب.</li>
+        <li>واجهة عملاء ثنائية اللغة (إنجليزية/عربية مع RTL) وكتالوج تجريبي.</li>
+        <li>إعداد الاستضافة، النشر، التحقق الأساسي من الإطلاق، والتسليم.</li>
+      </ul>
+      <h3>ما لا يدخل في النطاق</h3>
+      <ul>
+        <li>ربط بوابة دفع إلكترونية تلقائية (مثل Stripe/PayPal أو بوابات محلية) وwebhooks.</li>
+        <li>خدمة إشعارات بريد إلكتروني/رسائل نصية فعلية أو خدمة حملات النشرة البريدية.</li>
+        <li>تطبيقات موبايل أصلية، ربط شركات شحن عبر API، نظام كوبونات/خصومات، سوق متعدد البائعين.</li>
+        <li>التسجيل القانوني للنشاط، الإقرارات الضريبية، أو تنظيم حقوق المحتوى.</li>
+      </ul>
+      <h3>مسؤوليات العميل</h3>
+      <ul>
+        <li>توفير أصول العلامة التجارية النهائية (الشعار، الألوان، صور المنتجات، الأوصاف، الأسعار).</li>
+        <li>توفير بيانات محافظ الدفع الحقيقية وتأكيد آلية التحصيل.</li>
+        <li>توفير اسم النطاق وصلاحيات DNS/الاستضافة عند الحاجة.</li>
+        <li>مراجعة واعتماد المحتوى والتصميم خلال يوم عمل واحد أثناء التنفيذ.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>4. Functional Requirements / المتطلبات الوظيفية</h2>
+  <table>
+    <tr><th>ID</th><th>Requirement / المتطلب</th><th>Details / التفاصيل</th><th>Priority</th></tr>
+    <tr><td>FR-01</td><td>Home page / الصفحة الرئيسية</td><td>Hero, value propositions, featured categories/products, new arrivals, newsletter UI, bilingual content / بانر، مزايا، فئات ومنتجات مميزة، وصل حديثة، نموذج نشرة</td><td>High</td></tr>
+    <tr><td>FR-02</td><td>Product listing / قائمة المنتجات</td><td>Search, category filter, sorting, pagination; EN/AR catalog search / بحث، تصفية، ترتيب، تصفح صفحات، بحث عربي وإنجليزي</td><td>High</td></tr>
+    <tr><td>FR-03</td><td>Product detail / صفحة المنتج</td><td>Gallery, price/sale price, sizes/colors, stock status, add to cart, wishlist, details, care, reviews, related products / معرض صور، سعر، مقاسات، ألوان، مخزون، إضافة للسلة، تقييمات</td><td>High</td></tr>
+    <tr><td>FR-04</td><td>Accounts / الحسابات</td><td>Register, login, logout, JWT session, profile edit, password hashing / تسجيل، دخول، خروج، جلسة، تعديل ملف، تشفير كلمة المرور</td><td>High</td></tr>
+    <tr><td>FR-05</td><td>Addresses / العناوين</td><td>Add/delete multiple delivery addresses, default address, Egypt governorates, phone validation / عناوين متعددة، افتراضي، محافظات مصر، تحقق رقم الهاتف</td><td>High</td></tr>
+    <tr><td>FR-06</td><td>Cart / السلة</td><td>Persistent cart, quantity update, remove, stock limits, free-shipping progress, subtotal / حفظ السلة، كمية، حذف، حدود المخزون، شحن مجاني، المجموع</td><td>High</td></tr>
+    <tr><td>FR-07</td><td>Checkout / إتمام الطلب</td><td>Login required, address selection, payment channel, notes, stock re-check, atomic order creation / تسجيل مطلوب، عنوان، طريقة دفع، ملاحظات، تحقق مخزون، إنشاء طلب</td><td>High</td></tr>
+    <tr><td>FR-08</td><td>Manual payments / الدفع اليدوي</td><td>InstaPay/Vodafone/Etisalat wallet numbers + reference; COD; admin verification / أرقام محافظ + رقم مرجعي؛ دفع عند الاستلام؛ تحقق إداري</td><td>High</td></tr>
+    <tr><td>FR-09</td><td>Pricing & totals / الأسعار</td><td>Prices in EGP cents, 14% VAT included, flat shipping EGP 75, free shipping over EGP 2,500 / تسعير بالجنيه، ضريبة 14% مضمنة، شحن 75 جنيهًا، مجاني فوق 2500</td><td>High</td></tr>
+    <tr><td>FR-10</td><td>Orders / الطلبات</td><td>Customer order list/details; statuses: Pending, Paid, Processing, Shipped, Delivered, Cancelled / قائمة وتفاصيل الطلبات وحالاتها</td><td>High</td></tr>
+    <tr><td>FR-11</td><td>Admin catalog / إدارة الكتالوج</td><td>Create/edit/delete products and categories; images URL, sizes, colors, price, stock, active/featured / إضافة وتعديل وحذف المنتجات والفئات</td><td>High</td></tr>
+    <tr><td>FR-12</td><td>Admin orders / إدارة الطلبات</td><td>View orders, filter by status, update order/payment status, cancel with restock/refund logic / عرض الطلبات، تصفية، تحديث الحالات، إلغاء مع إعادة مخزون</td><td>High</td></tr>
+    <tr><td>FR-13</td><td>Admin dashboard / لوحة التحكم</td><td>KPIs: paid revenue, order count, active products, customers, low stock, top sellers / مؤشرات ومبيعات ومنتجات منخفضة المخزون</td><td>Medium</td></tr>
+    <tr><td>FR-14</td><td>Reviews / التقييمات</td><td>One review per user/product, 1–5 stars, login required, shown on product page / تقييم واحد لكل مستخدم/منتج، نجوم، عرض على الصفحة</td><td>Medium</td></tr>
+    <tr><td>FR-15</td><td>Wishlist / المفضلة</td><td>Toggle add/remove, dedicated page, login required / إضافة/إزالة وصفحة مخصصة وتسجيل مطلوب</td><td>Medium</td></tr>
+    <tr><td>FR-16</td><td>Bilingual & RTL / اللغتان و RTL</td><td>Language switcher, cookie locale, Arabic UI strings and catalog translation; admin English/LTR / تبديل اللغة، عربية كاملة للعميل، لوحة إنجليزية</td><td>High</td></tr>
+    <tr><td>FR-17</td><td>Security & access / الأمان والصلاحيات</td><td>Admin middleware + server checks, Zod validation, httpOnly secure cookies / حماية لوحة التحكم، تحقق المدخلات، كوكيز آمنة</td><td>High</td></tr>
+    <tr><td>FR-18</td><td>SEO & errors / SEO والصفحات الخطأ</td><td>Dynamic metadata, friendly 404 and error boundary with retry / بيانات ميتا، صفحة 404، صفحة خطأ مع إعادة محاولة</td><td>Medium</td></tr>
+  </table>
+  <div class="box small">Priority / الأولوية: High = required for launch / مطلوب للإطلاق؛ Medium = important and included if timeline permits / مهم ويُدرج حسب تقدم الجدول.</div>
+
+  <h2>5. Non-Functional Requirements / المتطلبات غير الوظيفية</h2>
+  <div class="bilingual">
+    <div class="en">
+      <ul>
+        <li><strong>Responsive:</strong> usable on mobile, tablet, desktop; RTL layout correct for Arabic.</li>
+        <li><strong>Performance:</strong> fast initial load; optimized images; no blocking external scripts.</li>
+        <li><strong>Security:</strong> hashed passwords, HTTP-only cookies, role checks on API and pages, secrets stored in environment variables only.</li>
+        <li><strong>Reliability:</strong> transactional stock/order creation; clear error states; no fake success for critical operations.</li>
+        <li><strong>Maintainability:</strong> typed TypeScript, modular components, documented environment template.</li>
+        <li><strong>Compatibility:</strong> modern Chrome, Safari, Firefox, Edge browsers.</li>
+      </ul>
+    </div>
+    <div class="ar">
+      <ul>
+        <li><strong>التجاوب:</strong> صالح للاستخدام على الهاتف والتابلت والكومبيوتر، مع تخطيط صحيح من اليمين لليسار.</li>
+        <li><strong>الأداء:</strong> تحميل سريع، صور محسّنة، وعدم وجود سكربتات خارجية حاجزة.</li>
+        <li><strong>الأمان:</strong> تشفير كلمات المرور، كوكيز httpOnly، تحقق صلاحيات على الصفحات والـAPI، تخزين الأسرار في متغيرات البيئة فقط.</li>
+        <li><strong>الموثوقية:</strong> إنشاء الطلب وتحديث المخزون داخل معاملة واحدة، رسائل خطأ واضحة، وعدم عرض نجاح وهمي للعمليات الحرجة.</li>
+        <li><strong>قابلية الصيانة:</strong> TypeScript بأنواع صريحة، مكونات معيارية، وملف بيئة موثق.</li>
+        <li><strong>التوافق:</strong> متصفحات Chrome وSafari وFirefox وEdge الحديثة.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>6. 10-Day Project Timeline / الجدول الزمني خلال 10 أيام</h2>
+  <p class="muted">Assumes one developer, daily client feedback, and final assets available by Day 2. / يفترض مطورًا واحدًا، وملاحظات يومية من العميل، وتوفر الأصول النهائية بحلول اليوم الثاني.</p>
+  <table>
+    <tr><th>Day / اليوم</th><th>Deliverables / المخرجات</th><th>Client Role / دور العميل</th></tr>
+    <tr><td>1</td><td>Kickoff, requirements sign-off, repo setup, DB schema + seed data, environment template / انطلاق، اعتماد المتطلبات، إعداد المشروع وقاعدة البيانات والبيانات التجريبية</td><td>Approve PRD & provide assets / اعتماد الوثيقة وتسليم الأصول</td></tr>
+    <tr><td>2</td><td>Design system + layout shell (header/footer/RTL), home page structure / نظام التصميم والهيكل والصفحة الرئيسية</td><td>Review brand direction / مراجعة الهوية</td></tr>
+    <tr><td>3</td><td>Product listing, category pages, filters/sorting/pagination, product detail page / قوائم المنتجات والفئات والصفحات</td><td>Review copy / مراجعة النصوص</td></tr>
+    <tr><td>4</td><td>Cart, wishlist, accounts, addresses, JWT auth endpoints / السلة والمفضلة والحسابات والعناوين</td><td>Test demo accounts / تجربة الحسابات</td></tr>
+    <tr><td>5</td><td>Checkout, payments config, order creation, pricing/totals, order history / إتمام الطلب والدفع والطلبات</td><td>Provide real wallet numbers / توفير بيانات الدفع</td></tr>
+    <tr><td>6</td><td>Admin dashboard, product/category CRUD, image URLs, status management / لوحة التحكم وإدارة الكتالوج</td><td>Review admin workflow / مراجعة لوحة التحكم</td></tr>
+    <tr><td>7</td><td>Reviews, i18n polish, SEO metadata, error pages, bug fixes / التقييمات واللغات وSEO وإصلاح الأخطاء</td><td>Feedback round / جملة ملاحظات</td></tr>
+    <tr><td>8</td><td>Convert SQLite dev setup to PostgreSQL, seed production catalog, hosting config / تحويل قاعدة البيانات لـ PostgreSQL وتهيئة الاستضافة</td><td>Provide DB/hosting access / توفير الصلاحيات</td></tr>
+    <tr><td>9</td><td>Deployment, domain/DNS, SSL, smoke test, fix launch issues / النشر والدومين والشهادة والاختبار</td><td>Final approval / الاعتماد النهائي</td></tr>
+    <tr><td>10</td><td>UAT, handover docs, credentials, training, launch checklist, warranty start / الاختبار والتسليم والتدريب والإطلاق</td><td>Sign-off / التوقيع</td></tr>
+  </table>
+  <div class="box">
+    <strong>Milestone / محطة أساسية:</strong> Code freeze end of Day 7; any change after that is handled as change request and may affect launch date. / تجميد الكود نهاية اليوم السابع؛ أي تغيير بعدها يُعامل كطلب تغيير وقد يؤثر على موعد الإطلاق.
+  </div>
+</div>
+
+<div class="page">
+  <h2>7. Hosting & Launching Plan / خطة الاستضافة والإطلاق</h2>
+  <div class="bilingual">
+    <div class="en">
+      <h3>Recommended Launch Stack / المكدس الموصى به</h3>
+      <ul>
+        <li><strong>Application:</strong> Vercel Hobby (free) or similar Node.js host for Next.js.</li>
+        <li><strong>Database:</strong> Neon Free or Supabase Free PostgreSQL (switch Prisma provider to postgresql and set DATABASE_URL).</li>
+        <li><strong>Images:</strong> External URLs (Unsplash/picsum) initially; later Supabase Storage or Cloudinary for uploads.</li>
+        <li><strong>Domain:</strong> Client-provided domain with DNS; HTTPS/SSL included by host.</li>
+      </ul>
+      <h3>Launch Steps / خطوات الإطلاق</h3>
+      <ol>
+        <li>Create hosting and database accounts; add environment variables (DB URL, AUTH_SECRET, app URL, payment wallet numbers).</li>
+        <li>Run <code>prisma db push</code> and <code>prisma db seed</code> against the production database.</li>
+        <li>Connect Git repo for CI/CD and deploy; verify build and runtime logs.</li>
+        <li>Configure custom domain and DNS; confirm SSL certificate.</li>
+        <li>Smoke test: register/login, add to cart, checkout, admin login, status update, language switch, RTL view.</li>
+        <li>Hand over admin credentials and document; go live.</li>
+      </ol>
+    </div>
+    <div class="ar">
+      <h3>المكدس الموصى به للإطلاق</h3>
+      <ul>
+        <li><strong>التطبيق:</strong> Vercel Hobby (مجاني) أو ما يعادله من استضافة Node.js لـ Next.js.</li>
+        <li><strong>قاعدة البيانات:</strong> Neon Free أو Supabase Free بـ PostgreSQL (يتم تحويل Prisma إلى postgresql وضبط DATABASE_URL).</li>
+        <li><strong>الصور:</strong> روابط خارجية في البداية، ثم Supabase Storage أو Cloudinary للرفع لاحقًا.</li>
+        <li><strong>النطاق:</strong> نطاق يوفره العميل مع DNS، وSSL مضمّن من الاستضافة.</li>
+      </ul>
+      <h3>خطوات الإطلاق</h3>
+      <ol>
+        <li>إنشاء حسابات الاستضافة وقاعدة البيانات وإضافة متغيرات البيئة (رابط DB، مفتاح الجلسة، رابط الموقع، أرقام الدفع).</li>
+        <li>تنفيذ <code>prisma db push</code> و<code>prisma db seed</code> على قاعدة الإنتاج.</li>
+        <li>ربط مستودع Git للنشر الآلي والتحقق من السجلات.</li>
+        <li>ضبط النطاق وDNS والتأكد من شهادة SSL.</li>
+        <li>اختبار سريع: تسجيل، سلة، طلب، دخول أدمن، تحديث حالة، تبديل لغة، عرض RTL.</li>
+        <li>تسليم بيانات الدخول والوثائق ثم الإطلاق.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>Free Plan Research (Checked Dec 2026) / بحث الخطط المجانية (تحقق ديسمبر 2026)</h3>
+  <table>
+    <tr><th>Provider / المزود</th><th>Free Plan Highlights / أبرز ما في الباقة المجانية</th><th>Important Caveat / ملاحظة مهمة</th><th>Fit / الملاءمة</th></tr>
+    <tr><td>Vercel Hobby</td><td>$0؛ نقل بيانات 100 GB، مليون طلب CDN، مليون استدعاء دالة، 4 ساعات CPU، 100 نشر/يوم، HTTPS تلقائي، CI/CD عبر Git</td><td>مخصصة للاستخدام الشخصي/غير التجاري وفق شروط Vercel؛ تجاوز الحدود يوقف الاستخدام مؤقتًا حتى إعادة التعيين</td><td>استضافة التطبيق للتجربة/الإطلاق المبدئي؛ يُنصح بباقة Pro للإطلاق التجاري</td></tr>
+    <tr><td>Supabase Free</td><td>$0؛ قاعدة بيانات 500 MB، تخزين ملفات 1 GB، خروج 5 GB + 5 GB مخزن مؤقتًا، 50 ألف مستخدم شهري، طلبات API غير محدودة، مشروعان نشطان</td><td>تتوقف المشاريع بعد أسبوع خمول؛ لا نسخ احتياطي تلقائي؛ CPU مشترك وذاكرة 500 MB</td><td>خيار متكامل (Postgres + تخزين/مصادقة اختياري)</td></tr>
+    <tr><td>Neon Free</td><td>$0؛ Postgres بسعة 1 GB/مشروع، 100 ساعة حوسبة/مشروع شهريًا، نقل 5 GB/مشروع، تصغير تلقائي بعد 5 دقائق خمول، 10 فروع</td><td>تتوقف الحوسبة عند استهلاك الحصة الشهرية؛ دعم مجتمعي؛ بدون SLA</td><td>خيار قوي لواجهة Prisma/PostgreSQL</td></tr>
+    <tr><td>Cloudflare Pages / Netlify / Render</td><td>بدائل شائعة لتطبيقات static/Node مع HTTPS ونشر عبر Git</td><td>تختلف الحدود ودعم Node serverless؛ تحقق من الشروط الحالية قبل الاختيار</td><td>خيارات احتياطية</td></tr>
+  </table>
+  <div class="box warn">
+    <strong>Commercial-use notice / تنبيه الاستخدام التجاري:</strong> Vercel's Hobby terms restrict use to personal/non-commercial projects. A revenue-generating store may need a paid Pro plan (approx. $20/month) or another provider whose free tier allows commercial use. Supabase/Neon free tiers are suitable for evaluation and low-traffic launch but should be upgraded before scale. / تقيد شروط باقة Vercel Hobby الاستخدام بالمشاريع الشخصية وغير التجارية. قد يحتاج المتجر التجاري إلى باقة Pro مدفوعة (حوالي 20 دولارًا/شهر) أو مزود آخر يسمح بالاستخدام التجاري في باقته المجانية. باقات Supabase/Neon المجانية مناسبة للتجربة والإطلاق منخفض الزيارات، ويُفضل الترقية قبل التوسع.
+  </div>
+
+  <h3>Ongoing Cost Guidance / توجيه التكلفة المستمرة</h3>
+  <div class="bilingual">
+    <div class="en">
+      <ul>
+        <li><strong>Pilot / MVP:</strong> $0/month using free app + free Postgres tiers.</li>
+        <li><strong>Commercial launch:</strong> budget approx. $20–45/month for app host + database on paid tiers.</li>
+        <li><strong>Domain:</strong> paid separately by client (typically $10–20/year).</li>
+        <li>All quoted limits are provider-published and may change; verify at signup.</li>
+      </ul>
+    </div>
+    <div class="ar">
+      <ul>
+        <li><strong>المرحلة التجريبية:</strong> 0 دولار/شهر باستخدام الباقات المجانية.</li>
+        <li><strong>الإطلاق التجاري:</strong> ميزانية تقريبية 20–45 دولار/شهر للاستضافة وقاعدة البيانات على الباقات المدفوعة.</li>
+        <li><strong>النطاق:</strong> يدفع العميل تكلفته بشكل منفصل (عادة 10–20 دولار/سنة).</li>
+        <li>الحدود المذكورة منشورة من مزودي الخدمة وقد تتغير؛ يُفضل التحقق عند التسجيل.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Launch Checklist / قائمة الإطلاق</h3>
+  <table>
+    <tr><th>#</th><th>Item / البند</th><th>Owner / المسؤول</th><th>Done / تم</th></tr>
+    <tr><td>1</td><td>Production DB created, schema pushed, catalog seeded / إنشاء قاعدة الإنتاج والمخطط والكتالوج</td><td>Developer / المطور</td><td>☐</td></tr>
+    <tr><td>2</td><td>Environment variables set and secrets rotated / ضبط المتغيرات وتدوير الأسرار</td><td>Developer / المطور</td><td>☐</td></tr>
+    <tr><td>3</td><td>Real payment wallets and AUTH_SECRET configured / ضبط أرقام الدفع ومفتاح الجلسة</td><td>Client + Dev / العميل + المطور</td><td>☐</td></tr>
+    <tr><td>4</td><td>Domain DNS + SSL verified / التحقق من النطاق وSSL</td><td>Client + Dev / العميل + المطور</td><td>☐</td></tr>
+    <tr><td>5</td><td>Smoke test passed on production URL / اجتياز اختبار الإنتاج</td><td>Both / الطرفان</td><td>☐</td></tr>
+    <tr><td>6</td><td>Admin credentials handed over securely / تسليم بيانات الأدمن بأمان</td><td>Developer / المطور</td><td>☐</td></tr>
+    <tr><td>7</td><td>Backup/export procedure agreed / الاتفاق على النسخ الاحتياطي</td><td>Both / الطرفان</td><td>☐</td></tr>
+  </table>
+</div>
+
+<div class="page">
+  <h2>8. Policies, Terms & Work Contract / السياسات والشروط وعقد العمل</h2>
+  <div class="box small">
+    <strong>Disclaimer / إخلاء مسؤولية:</strong> The following is a practical project agreement template, not legal advice. Both parties should have it reviewed by a qualified lawyer and adapt it to Egyptian law and their specific commercial terms. / ما يلي نموذج عملي لاتفاقية مشروع وليس استشارة قانونية. يُنصح بمراجعته من محامٍ مختص ومواءمته مع القانون المصري والشروط التجارية الخاصة بالطرفين.
+  </div>
+
+  <h3>8.1 Engagement & Scope / نطاق العمل</h3>
+  <div class="bilingual">
+    <div class="en"><p>The Developer agrees to design, develop, deploy, and hand over the Veclous Cloth Store website according to this PRD. Work outside Section 3 is a change request and requires written approval and a revised timeline/fee.</p></div>
+    <div class="ar"><p>يوافق المطور على تصميم وتطوير ونشر وتسليم موقع متجر فيكلوس للملابس وفقًا لهذه الوثيقة. أي عمل خارج القسم الثالث يُعد طلب تغيير ويستلزم موافقة كتابية وجدولًا ورسومًا محدثة.</p></div>
+  </div>
+
+  <h3>8.2 Fees & Payment Schedule / الرسوم وجدول الدفع</h3>
+  <table>
+    <tr><th>Milestone / المرحلة</th><th>Percentage / النسبة</th><th>Trigger / الاستحقاق</th></tr>
+    <tr><td>Kickoff / الانطلاق</td><td>50%</td><td>PRD signed and assets received / توقيع الوثيقة واستلام الأصول</td></tr>
+    <tr><td>Development complete / اكتمال التطوير</td><td>30%</td><td>Code freeze and staging review passed / تجميد الكود واجتياز مراجعة التجربة</td></tr>
+    <tr><td>Launch & handover / الإطلاق والتسليم</td><td>20%</td><td>Production launch and sign-off / الإطلاق الرسمي والتوقيع</td></tr>
+  </table>
+  <p class="small">Invoices are due within 7 days. Hosting, domain, and third-party subscription fees are paid by the Client unless otherwise agreed. / تُسدد الفواتير خلال 7 أيام. يتحمل العميل رسوم الاستضافة والنطاق والاشتراكات الخارجية ما لم يُتفق على غير ذلك.</p>
+
+  <h3>8.3 Change Requests / طلبات التغيير</h3>
+  <div class="bilingual">
+    <div class="en"><p>Changes requested after Day 7 (code freeze) are estimated separately in writing. The Developer may pause work until approval. Changes that affect the database model, payment flow, or third-party integrations require re-estimation.</p></div>
+    <div class="ar"><p>تُقدَّر التغييرات المطلوبة بعد اليوم السابع (تجميد الكود) بشكل منفصل وكتابيًا. يحق للمطور إيقاف العمل حتى الموافقة. التغييرات التي تؤثر على نموذج البيانات أو تدفق الدفع أو التكاملات الخارجية تستلزم إعادة تقدير.</p></div>
+  </div>
+
+  <h3>8.4 Client Obligations & Content / التزامات العميل والمحتوى</h3>
+  <div class="bilingual">
+    <div class="en"><p>The Client is responsible for the accuracy and legality of product content, images, prices, taxes, and payment details, and for maintaining valid licenses for all supplied assets. Delays in feedback or assets may shift the timeline day-for-day.</p></div>
+    <div class="ar"><p>يتحمل العميل مسؤولية دقة وقانونية محتوى المنتجات والصور والأسعار والضرائب وبيانات الدفع، ومسؤولية امتلاك تراخيص صالحة لجميع الأصول الموردة. أي تأخير في الملاحظات أو الأصول قد يؤجل الجدول يومًا بيوم.</p></div>
+  </div>
+
+  <h3>8.5 Intellectual Property / الملكية الفكرية</h3>
+  <div class="bilingual">
+    <div class="en"><p>Upon full payment, the Client owns the custom project code and brand-specific deliverables created for this project. The Developer retains ownership of pre-existing tools, libraries, and generic components and grants the Client a perpetual license to use them as part of the delivered site. Open-source dependencies remain under their respective licenses.</p></div>
+    <div class="ar"><p>عند السداد الكامل، يمتلك العميل كود المشروع المخصص والمخرجات الخاصة بالعلامة التجارية التي أُنشئت لهذا المشروع. يحتفظ المطور بملكية الأدوات والمكتبات والمكونات العامة السابقة، ويمنح العميل ترخيصًا دائمًا لاستخدامها ضمن الموقع المُسلَّم. تبقى التبعيات مفتوحة المصدر تحت تراخيصها الخاصة.</p></div>
+  </div>
+
+  <h3>8.6 Confidentiality & Data / السرية والبيانات</h3>
+  <div class="bilingual">
+    <div class="en"><p>Both parties will protect confidential information and customer data, use it only for the project, and comply with applicable data-protection rules. The Client is the data controller for customer data; the Developer processes it only to deliver and support the store. Access credentials must be shared through secure channels and rotated after handover.</p></div>
+    <div class="ar"><p>يحافظ الطرفان على سرية المعلومات وبيانات العملاء ويستخدمانها لأغراض المشروع فقط، ويلتزمان بقواعد حماية البيانات المعمول بها. العميل هو المتحكم في بيانات العملاء، ويعالجها المطور فقط لأغراض تسليم المتجر ودعمه. يجب مشاركة بيانات الدخول عبر قنوات آمنة وتدويرها بعد التسليم.</p></div>
+  </div>
+
+  <h3>8.7 Third-Party Services & Hosting / الخدمات الخارجية والاستضافة</h3>
+  <div class="bilingual">
+    <div class="en"><p>The site depends on third-party providers (hosting, database, domain, fonts, images). Their availability, pricing, limits, and terms may change and are outside the Developer's control. The Client is responsible for maintaining active accounts and paying provider fees after launch. The Developer will configure the recommended free tiers for launch, but does not guarantee continued free service.</p></div>
+    <div class="ar"><p>يعتمد الموقع على مزودين خارجيين (الاستضافة، قاعدة البيانات، النطاق، الخطوط، الصور). قد تتغير توفرتهم وأسعارهم وحدودهم وشروطهم خارج سيطرة المطور. يتحمل العميل مسؤولية استمرار الحسابات وسداد رسوم المزودين بعد الإطلاق. سيهيئ المطور الباقات المجانية الموصى بها للإطلاق، لكنه لا يضمن استمرار الخدمة المجانية.</p></div>
+  </div>
+
+  <h3>8.8 Warranty & Support / الضمان والدعم</h3>
+  <div class="bilingual">
+    <div class="en"><p>The Developer provides a 30-day warranty after launch to fix defects that prevent the site from functioning as described in this PRD, at no extra cost. New features, content changes, third-party outages, client-side misconfiguration, or misuse are not covered and can be quoted separately. Optional monthly maintenance can be agreed in writing.</p></div>
+    <div class="ar"><p>يوفر المطور ضمانًا لمدة 30 يومًا بعد الإطلاق لإصلاح العيوب التي تمنع الموقع من العمل كما هو موصوف في هذه الوثيقة دون تكلفة إضافية. لا يشمل الضمان الميزات الجديدة أو تغيير المحتوى أو انقطاع الخدمات الخارجية أو سوء الإعداد من جانب العميل أو سوء الاستخدام، ويمكن تسعيرها منفصلة. يمكن الاتفاق كتابيًا على صيانة شهرية اختيارية.</p></div>
+  </div>
+
+  <h3>8.9 Limitation of Liability / حدود المسؤولية</h3>
+  <div class="bilingual">
+    <div class="en"><p>To the maximum extent permitted by law, the Developer's total liability under this agreement is limited to the fees paid for the project. The Developer is not liable for indirect, incidental, or consequential losses, including lost profit, lost data, or business interruption caused by third-party services or client actions.</p></div>
+    <div class="ar"><p>إلى أقصى حد يسمح به القانون، تقتصر المسؤولية الإجمالية للمطور بموجب هذه الاتفاقية على الرسوم المدفوعة للمشروع. لا يتحمل المطور مسؤولية الخسائر غير المباشرة أو العرضية أو التبعية، بما في ذلك فقدان الأرباح أو البيانات أو توقف الأعمال الناتج عن خدمات خارجية أو أفعال العميل.</p></div>
+  </div>
+
+  <h3>8.10 Termination / الإنهاء</h3>
+  <div class="bilingual">
+    <div class="en"><p>Either party may terminate with 7 days' written notice. The Client pays for work completed and approved up to the termination date. On termination, the Developer delivers the work completed and paid for. Refunds are not provided for completed milestones.</p></div>
+    <div class="ar"><p>يحق لأي طرف الإنهاء بإشعار كتابي مدته 7 أيام. يدفع العميل قيمة الأعمال المنجزة والمعتمدة حتى تاريخ الإنهاء. عند الإنهاء يسلم المطور الأعمال المكتملة والمدفوعة. لا تُرد المبالغ المدفوعة مقابل مراحل مكتملة.</p></div>
+  </div>
+
+  <h3>8.11 Force Majeure & Governing Law / القوة القاهرة والقانون الحاكم</h3>
+  <div class="bilingual">
+    <div class="en"><p>Neither party is liable for delays caused by events beyond reasonable control. This agreement is governed by the laws of the Arab Republic of Egypt, and disputes will be subject to the competent courts of the agreed jurisdiction, unless otherwise agreed in writing.</p></div>
+    <div class="ar"><p>لا يتحمل أي طرف مسؤولية التأخير الناتج عن أحداث خارجة عن السيطرة المعقولة. تخضع هذه الاتفاقية لقوانين جمهورية مصر العربية، وتختص المحاكم المختصة بالولاية القضائية المتفق عليها، ما لم يُتفق كتابيًا على غير ذلك.</p></div>
+  </div>
+
+  <h3>8.12 Store Policies to Publish / سياسات المتجر الواجب نشرها</h3>
+  <div class="bilingual">
+    <div class="en">
+      <ul>
+        <li><strong>Shipping:</strong> flat EGP 75; free over EGP 2,500; delivery times and coverage.</li>
+        <li><strong>Returns & exchanges:</strong> window, condition, non-returnable items, and process.</li>
+        <li><strong>Privacy:</strong> what data is collected, why, retention, cookies, and contact.</li>
+        <li><strong>Payment:</strong> accepted manual channels, verification time, and COD terms.</li>
+      </ul>
+    </div>
+    <div class="ar">
+      <ul>
+        <li><strong>الشحن:</strong> 75 جنيهًا ثابتة؛ مجاني فوق 2500 جنيه؛ مواعيد التوصيل والتغطية.</li>
+        <li><strong>الاستبدال والاسترجاع:</strong> المدة والحالة والمنتجات غير القابلة للإرجاع وآلية الطلب.</li>
+        <li><strong>الخصوصية:</strong> البيانات المجمعة وأغراضها ومدة الاحتفاظ والكوكيز ووسيلة التواصل.</li>
+        <li><strong>الدفع:</strong> القنوات اليدوية المقبولة ومدة التحقق وشروط الدفع عند الاستلام.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>9. Acceptance & Sign-off / الاعتماد والتوقيع</h2>
+  <h3>Acceptance Criteria / معايير القبول</h3>
+  <div class="bilingual">
+    <div class="en">
+      <ul>
+        <li>All High-priority functional requirements are implemented and demoed.</li>
+        <li>Customer can register, log in, browse, add to cart, checkout, and view order history.</li>
+        <li>Admin can create/edit products and categories, and update order/payment statuses.</li>
+        <li>English and Arabic (RTL) views render correctly on mobile and desktop.</li>
+        <li>Production deployment is reachable on the agreed domain over HTTPS.</li>
+        <li>Handover includes credentials, environment variables list, and basic runbook.</li>
+      </ul>
+    </div>
+    <div class="ar">
+      <ul>
+        <li>تنفيذ وعرض جميع المتطلبات الوظيفية ذات الأولوية العالية.</li>
+        <li>قدرة العميل على التسجيل والدخول والتصفح وإضافة للسلة وإتمام الطلب وعرض سجل الطلبات.</li>
+        <li>قدرة الأدمن على إضافة/تعديل المنتجات والفئات وتحديث حالات الطلب والدفع.</li>
+        <li>عرض صحيح للغتين الإنجليزية والعربية (RTL) على الهاتف والكومبيوتر.</li>
+        <li>إمكانية الوصول لبيئة الإنتاج على النطاق المتفق عليه عبر HTTPS.</li>
+        <li>تسليم بيانات الدخول وقائمة متغيرات البيئة ودليل تشغيل أساسي.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Agreement Summary / ملخص الاتفاق</h3>
+  <table>
+    <tr><th>Item / البند</th><th>Detail / التفصيل</th></tr>
+    <tr><td>Parties / الأطراف</td><td>Client: __________________ / المطور: __________________</td></tr>
+    <tr><td>Project / المشروع</td><td>Veclous Cloth Store Website</td></tr>
+    <tr><td>Scope / النطاق</td><td>As defined in Section 3 and Section 4 / كما هو محدد في القسمين 3 و4</td></tr>
+    <tr><td>Timeline / الجدول</td><td>10 working days from kickoff and asset receipt / 10 أيام عمل من الانطلاق واستلام الأصول</td></tr>
+    <tr><td>Total Fee / إجمالي الرسوم</td><td>____________ EGP</td></tr>
+    <tr><td>Payment / الدفع</td><td>50% kickoff / 30% development / 20% launch / 50% انطلاق / 30% تطوير / 20% إطلاق</td></tr>
+    <tr><td>Warranty / الضمان</td><td>30 days post-launch bug fixes / 30 يومًا لإصلاح العيوب بعد الإطلاق</td></tr>
+    <tr><td>Hosting / الاستضافة</td><td>Client-owned accounts; free tiers initially / حسابات باسم العميل؛ باقات مجانية مبدئيًا</td></tr>
+    <tr><td>Governing Law / القانون الحاكم</td><td>Arab Republic of Egypt / جمهورية مصر العربية</td></tr>
+  </table>
+
+  <div class="sig-grid">
+    <div class="sig">
+      <strong>Client / العميل</strong>
+      <p class="small">Name / الاسم: ______________________</p>
+      <p class="small">Title / الصفة: ______________________</p>
+      <div class="sig-line">Signature & Date / التوقيع والتاريخ</div>
+    </div>
+    <div class="sig">
+      <strong>Developer / المطور</strong>
+      <p class="small">Name / الاسم: ______________________</p>
+      <p class="small">Company / الشركة: __________________</p>
+      <div class="sig-line">Signature & Date / التوقيع والتاريخ</div>
+    </div>
+  </div>
+
+  <h3>References / المراجع</h3>
+  <ul class="small">
+    <li>Vercel Hobby plan &amp; limits: vercel.com/docs/plans/hobby — checked December 2026.</li>
+    <li>Supabase pricing &amp; free plan limits: supabase.com/pricing — checked December 2026.</li>
+    <li>Neon free plan limits: neon.com/faqs/free-plan-limits-and-quotas — checked December 2026.</li>
+    <li>Provider terms and limits may change; confirm before purchasing or launching.</li>
+  </ul>
+
+  <div class="box small">
+    <strong>Next step / الخطوة التالية:</strong> Client reviews this PRD, confirms scope and timeline, and signs Section 9 to begin Day 1. / يراجع العميل هذه الوثيقة ويؤكد النطاق والجدول ويوقع القسم التاسع لبدء اليوم الأول.
+  </div>
+</div>
+</body>
+</html>
