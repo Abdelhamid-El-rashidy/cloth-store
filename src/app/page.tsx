@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Leaf, RotateCcw, ShieldCheck, Sparkles, Truck } from "lucide-react";
+import { ArrowRight, Leaf, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { ProductCard, type ProductCardProduct } from "@/components/product-card";
 import { NewsletterForm } from "@/components/newsletter-form";
@@ -91,58 +91,26 @@ export default async function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="container-page pt-8 sm:pt-12">
-        <div className="grid items-center gap-8 lg:grid-cols-2">
-          <div className="max-w-xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-ink-200 bg-white px-3.5 py-1.5 text-xs font-medium text-ink-600">
-              <Sparkles size={14} className="text-clay-600" /> {t(locale, "home.badge")}
-            </span>
-            <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
-              {t(locale, "home.title")}
+      <section className="relative min-h-[72vh] w-full overflow-hidden bg-ink-100 sm:min-h-[82vh]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1800&q=80"
+          alt="Vecloes youth streetwear"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-ink-950/35 to-ink-950/20" />
+        <div className="container-page relative flex min-h-[72vh] items-end py-12 sm:min-h-[82vh] sm:items-center sm:py-20">
+          <div className="max-w-3xl">
+            <p className="text-xs font-medium uppercase tracking-[0.28em] text-[#F9ECE5]/80">{t(locale, "home.heroLabel")}</p>
+            <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-[#F9ECE5] sm:text-6xl lg:text-7xl">
+              {t(locale, "home.heroSlogan")}
             </h1>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-ink-500">
-              {t(locale, "home.subtitle")}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/products" className="btn-primary">
-                {t(locale, "home.shopCollection")} <ArrowRight size={16} className="rtl:rotate-180" />
-              </Link>
-              <Link href="/categories/outerwear" className="btn-secondary">
-                {t(locale, "home.exploreOuterwear")}
-              </Link>
-            </div>
-            <div className="mt-10 flex items-center gap-6 text-xs text-ink-500">
-              <div>
-                <p className="text-lg font-semibold text-ink-900">4.9/5</p>
-                <p>{t(locale, "home.fromReviews")}</p>
-              </div>
-              <div className="h-8 w-px bg-ink-200" />
-              <div>
-                <p className="text-lg font-semibold text-ink-900">{t(locale, "home.carbonNeutral")}</p>
-                <p>{t(locale, "home.everyDelivery")}</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="relative">
-            <div className="overflow-hidden rounded-3xl bg-ink-100">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=80"
-                alt="Veclous collection"
-                className="aspect-[4/5] w-full object-cover sm:aspect-[5/5]"
-              />
-            </div>
-            <div className="absolute -bottom-5 start-4 hidden rounded-2xl border border-ink-100 bg-white/95 p-4 shadow-soft backdrop-blur sm:block">
-              <p className="text-xs uppercase tracking-wide text-ink-400">
-                {t(locale, "home.featuredPiece")}
-              </p>
-              <p className="mt-1 text-sm font-medium">{t(locale, "home.featuredName")}</p>
+            <div className="mt-8">
               <Link
-                href="/products/wool-blend-overcoat"
-                className="mt-2 inline-flex items-center gap-1 text-xs link-underline"
+                href="/products"
+                className="inline-flex items-center gap-2 rounded-full bg-[#F9ECE5] px-7 py-3.5 text-sm font-medium text-ink-900 transition hover:bg-white"
               >
-                {t(locale, "home.shopNow")} <ArrowRight size={12} className="rtl:rotate-180" />
+                {t(locale, "home.shopCollection")} <ArrowRight size={16} className="rtl:rotate-180" />
               </Link>
             </div>
           </div>
@@ -162,6 +130,26 @@ export default async function HomePage() {
         </div>
       </section>
 
+
+      {/* Featured */}
+      <section className="container-page mt-20">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-xs uppercase tracking-[0.2em] text-ink-400">{t(locale, "home.curated")}</p>
+            <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
+              {t(locale, "home.theEdit")}
+            </h2>
+          </div>
+          <Link href="/products" className="text-sm link-underline">
+            {t(locale, "home.seeEverything")}
+          </Link>
+        </div>
+        <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-3 lg:grid-cols-4">
+          {featured.map((product) => (
+            <ProductCard key={product.slug} product={toCard(product)} />
+          ))}
+        </div>
+      </section>
       {/* Categories */}
       <section className="container-page mt-20">
         <div className="flex items-end justify-between gap-4">
@@ -207,26 +195,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Featured */}
-      <section className="container-page mt-20">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-ink-400">{t(locale, "home.curated")}</p>
-            <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
-              {t(locale, "home.theEdit")}
-            </h2>
-          </div>
-          <Link href="/products" className="text-sm link-underline">
-            {t(locale, "home.seeEverything")}
-          </Link>
-        </div>
-        <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-3 lg:grid-cols-4">
-          {featured.map((product) => (
-            <ProductCard key={product.slug} product={toCard(product)} />
-          ))}
-        </div>
-      </section>
-
       {/* Editorial */}
       <section className="container-page mt-24">
         <div className="grid overflow-hidden rounded-3xl bg-ink-900 text-white lg:grid-cols-2">
@@ -264,8 +232,8 @@ export default async function HomePage() {
           <div className="min-h-[300px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&q=80"
-              alt="Veclous craftsmanship"
+              src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=1200&q=80"
+              alt="Vecloes youth clothing"
               className="h-full w-full object-cover"
             />
           </div>

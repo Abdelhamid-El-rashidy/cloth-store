@@ -1,5 +1,14 @@
 export type ColorOption = { name: string; hex: string };
 
+export type SizeGuideRow = {
+  size: string;
+  heightMin?: number | null;
+  heightMax?: number | null;
+  weightMin?: number | null;
+  weightMax?: number | null;
+  note?: string;
+};
+
 export function cn(...classes: Array<string | false | null | undefined>): string {
   return classes.filter(Boolean).join(" ");
 }
@@ -22,6 +31,26 @@ export function parseColors(value: string | null | undefined): ColorOption[] {
     return parsed
       .filter((c) => c && typeof c.name === "string" && typeof c.hex === "string")
       .map((c) => ({ name: c.name as string, hex: c.hex as string }));
+  } catch {
+    return [];
+  }
+}
+
+export function parseSizeGuide(value: string | null | undefined): SizeGuideRow[] {
+  if (!value) return [];
+  try {
+    const parsed = JSON.parse(value);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((r) => r && typeof r.size === "string" && r.size.trim())
+      .map((r) => ({
+        size: String(r.size),
+        heightMin: typeof r.heightMin === "number" ? r.heightMin : r.heightMin ? Number(r.heightMin) : null,
+        heightMax: typeof r.heightMax === "number" ? r.heightMax : r.heightMax ? Number(r.heightMax) : null,
+        weightMin: typeof r.weightMin === "number" ? r.weightMin : r.weightMin ? Number(r.weightMin) : null,
+        weightMax: typeof r.weightMax === "number" ? r.weightMax : r.weightMax ? Number(r.weightMax) : null,
+        note: typeof r.note === "string" ? r.note : ""
+      }));
   } catch {
     return [];
   }

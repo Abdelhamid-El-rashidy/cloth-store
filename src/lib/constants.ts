@@ -92,5 +92,5 @@ export const SORT_OPTIONS = [
   { value: "name", label: "Name A–Z" }
 ] as const;
 
-export const SESSION_COOKIE = "veclous_session";
+export const SESSION_COOKIE = "vecloes_session";
 export const SESSION_MAX_AGE = 60 * 60 * 24 * 7; // 7 days

@@ -5,6 +5,15 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useI18n } from "@/components/i18n/i18n-provider";
 
+export type SizeGuideRowInput = {
+  size: string;
+  heightMin?: number | null;
+  heightMax?: number | null;
+  weightMin?: number | null;
+  weightMax?: number | null;
+  note?: string;
+};
+
 export type ProductFormInitial = {
   id: string;
   name: string;
@@ -18,6 +27,7 @@ export type ProductFormInitial = {
   sizes: string[];
   colors: { name: string; hex: string }[];
   images: string[];
+  sizeGuide: SizeGuideRowInput[];
   categoryId: string;
   featured: boolean;
   active: boolean;
@@ -34,6 +44,26 @@ export function ProductForm({
   const { t } = useI18n();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [sizeGuide, setSizeGuide] = useState<SizeGuideRowInput[]>(
+    initial?.sizeGuide?.length
+      ? initial.sizeGuide
+      : [{ size: "", heightMin: null, heightMax: null, weightMin: null, weightMax: null, note: "" }]
+  );
+
+  function updateGuide(i: number, key: keyof SizeGuideRowInput, value: string) {
+    setSizeGuide((rows) => rows.map((r, idx) => {
+      if (idx !== i) return r;
+      if (key === "size" || key === "note") return { ...r, [key]: value };
+      const n = value.trim() === "" ? null : Number(value);
+      return { ...r, [key]: Number.isFinite(n as number) ? n : null };
+    }));
+  }
+  function addGuideRow() {
+    setSizeGuide((rows) => [...rows, { size: "", heightMin: null, heightMax: null, weightMin: null, weightMax: null, note: "" }]);
+  }
+  function removeGuideRow(i: number) {
+    setSizeGuide((rows) => rows.filter((_, idx) => idx !== i));
+  }
 
   const isEdit = Boolean(initial);
 
@@ -78,6 +108,16 @@ export function ProductForm({
         .split("\n")
         .map((url) => url.trim())
         .filter(Boolean),
+      sizeGuide: sizeGuide
+        .filter((r) => r.size.trim())
+        .map((r) => ({
+          size: r.size.trim(),
+          heightMin: r.heightMin ?? null,
+          heightMax: r.heightMax ?? null,
+          weightMin: r.weightMin ?? null,
+          weightMax: r.weightMax ?? null,
+          note: (r.note ?? "").trim()
+        })),
       categoryId: String(fd.get("categoryId") ?? ""),
       featured: fd.get("featured") === "on",
       active: fd.get("active") === "on"
@@ -210,6 +250,49 @@ export function ProductForm({
                 placeholder={t("admin.colorsPlaceholder")}
               />
             </div>
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-ink-100 bg-white p-5">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display text-lg font-semibold">{t("admin.sizeGuide")}</h2>
+              <p className="mt-1 text-xs text-ink-500">{t("admin.sizeGuideHint")}</p>
+            </div>
+            <button type="button" onClick={addGuideRow} className="btn-secondary px-3 py-2 text-xs">
+              {t("admin.addSizeRow")}
+            </button>
+          </div>
+          <div className="mt-4 space-y-3">
+            {sizeGuide.map((row, i) => (
+              <div key={i} className="grid grid-cols-2 gap-2 rounded-xl border border-ink-100 p-3 sm:grid-cols-6">
+                <label className="block">
+                  <span className="mb-1 block text-[11px] text-ink-500">{t("admin.sizeLabel")}</span>
+                  <input className="input" value={row.size} onChange={(e) => updateGuide(i, "size", e.target.value)} placeholder="M" />
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-[11px] text-ink-500">{t("admin.heightMin")}</span>
+                  <input className="input" type="number" value={row.heightMin ?? ""} onChange={(e) => updateGuide(i, "heightMin", e.target.value)} placeholder="165" />
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-[11px] text-ink-500">{t("admin.heightMax")}</span>
+                  <input className="input" type="number" value={row.heightMax ?? ""} onChange={(e) => updateGuide(i, "heightMax", e.target.value)} placeholder="175" />
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-[11px] text-ink-500">{t("admin.weightMin")}</span>
+                  <input className="input" type="number" value={row.weightMin ?? ""} onChange={(e) => updateGuide(i, "weightMin", e.target.value)} placeholder="60" />
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-[11px] text-ink-500">{t("admin.weightMax")}</span>
+                  <input className="input" type="number" value={row.weightMax ?? ""} onChange={(e) => updateGuide(i, "weightMax", e.target.value)} placeholder="74" />
+                </label>
+                <div className="flex items-end">
+                  <button type="button" onClick={() => removeGuideRow(i)} className="btn-ghost w-full px-2 py-2 text-xs text-red-600">
+                    {t("common.remove")}
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
       </div>

@@ -46,6 +46,7 @@ export async function PATCH(
           stock: data.stock,
           sizes: JSON.stringify(data.sizes ?? []),
           colors: JSON.stringify(data.colors ?? []),
+          sizeGuide: JSON.stringify(data.sizeGuide ?? []),
           featured: data.featured ?? false,
           active: data.active ?? true,
           categoryId: data.categoryId,

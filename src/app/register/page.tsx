@@ -31,7 +31,7 @@ export default async function RegisterPage({
     <AuthShell
       title={t(locale, "auth.createTitle")}
       subtitle={t(locale, "auth.registerSubtitle")}
-      image="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=80"
+      image="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&q=80"
     >
       <RegisterForm next={next} />
     </AuthShell>

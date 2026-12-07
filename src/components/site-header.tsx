@@ -53,11 +53,11 @@ export function SiteHeader({ user }: { user: PublicUser | null }) {
 
   return (
     <header className="sticky top-0 z-40">
-      <div className="bg-ink-950 px-4 py-2 text-center text-[11px] uppercase tracking-[0.18em] text-white/90">
+      <div className="bg-ink-900 px-4 py-2 text-center text-[11px] uppercase tracking-[0.18em] text-[#F9ECE5]/90">
         {t("header.announce", { amount: formatPrice(FREE_SHIPPING_THRESHOLD) })}
       </div>
 
-      <div className="border-b border-ink-100 bg-[#faf9f6]/95 backdrop-blur">
+      <div className="border-b border-ink-100 bg-[#F9ECE5]/95 backdrop-blur">
         <div className="container-page flex h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <button
@@ -68,8 +68,10 @@ export function SiteHeader({ user }: { user: PublicUser | null }) {
             >
               <Menu size={20} />
             </button>
-            <Link href="/" className="font-display text-2xl font-semibold tracking-tight">
-              Veclous
+            <Link href="/" className="flex items-center gap-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.webp" alt="Vecloes" className="h-9 w-9 rounded-full object-cover" />
+              <span className="font-display text-2xl font-semibold tracking-tight text-ink-800">Vecloes</span>
             </Link>
           </div>
 
@@ -188,9 +190,13 @@ export function SiteHeader({ user }: { user: PublicUser | null }) {
             onClick={() => setMobileOpen(false)}
             aria-hidden
           />
-          <div className="absolute start-0 top-0 h-full w-[82%] max-w-sm bg-[#faf9f6] p-6 shadow-xl">
+          <div className="absolute start-0 top-0 h-full w-[82%] max-w-sm bg-[#F9ECE5] p-6 shadow-xl">
             <div className="flex items-center justify-between">
-              <span className="font-display text-2xl font-semibold">Veclous</span>
+              <Link href="/" className="flex items-center gap-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/logo.webp" alt="Vecloes" className="h-8 w-8 rounded-full object-cover" />
+                <span className="font-display text-2xl font-semibold text-ink-800">Vecloes</span>
+              </Link>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}

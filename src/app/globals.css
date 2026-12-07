@@ -30,11 +30,11 @@ html[lang="ar"] .uppercase {
   }
 
   body {
-    @apply bg-[#faf9f6] text-ink-900 antialiased;
+    @apply bg-[#F9ECE5] text-ink-900 antialiased;
   }
 
   ::selection {
-    @apply bg-clay-200 text-ink-900;
+    @apply bg-ink-200 text-ink-900;
   }
 }
 
@@ -48,7 +48,7 @@ html[lang="ar"] .uppercase {
   }
 
   .btn-primary {
-    @apply btn bg-ink-900 text-white hover:bg-ink-700;
+    @apply btn bg-ink-900 text-[#F9ECE5] hover:bg-ink-700;
   }
 
   .btn-secondary {

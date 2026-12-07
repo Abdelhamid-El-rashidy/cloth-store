@@ -5,9 +5,10 @@ import Link from "next/link";
 import { Check, Minus, Plus, ShoppingBag } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { cn } from "@/lib/utils";
-import type { ColorOption } from "@/lib/utils";
+import type { ColorOption, SizeGuideRow } from "@/lib/utils";
 import { useI18n } from "@/components/i18n/i18n-provider";
 import { localizeColor } from "@/lib/i18n/catalog-ar";
+import { SizeRecommender } from "@/components/size-recommender";
 
 type AddToCartProps = {
   product: {
@@ -19,6 +20,8 @@ type AddToCartProps = {
     stock: number;
     sizes: string[];
     colors: ColorOption[];
+    categorySlug?: string;
+    sizeGuide?: SizeGuideRow[];
   };
 };
 
@@ -76,6 +79,14 @@ export function AddToCart({ product }: AddToCartProps) {
                 {option}
               </button>
             ))}
+          </div>
+          <div className="mt-4">
+            <SizeRecommender
+              categorySlug={product.categorySlug}
+              availableSizes={product.sizes}
+              onSelectSize={(s) => setSize(s)}
+              sizeGuide={product.sizeGuide}
+            />
           </div>
         </div>
       )}

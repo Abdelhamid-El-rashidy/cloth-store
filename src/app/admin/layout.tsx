@@ -26,7 +26,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <aside className="lg:sticky lg:top-28 lg:h-fit">
             <div className="mb-4 hidden items-start justify-between gap-3 lg:flex">
               <div>
-                <p className="text-xs uppercase tracking-[0.18em] text-ink-400">Veclous</p>
+                <p className="text-xs uppercase tracking-[0.18em] text-ink-400">Vecloes</p>
                 <p className="font-display text-xl font-semibold">{t(locale, "admin.title")}</p>
               </div>
               <LanguageSwitcher />

@@ -31,18 +31,18 @@ export default async function LoginPage({
     <AuthShell
       title={t(locale, "auth.welcomeBack")}
       subtitle={t(locale, "auth.loginSubtitle")}
-      image="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80"
+      image="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=80"
     >
       <LoginForm next={next} />
 
       <div className="mt-8 rounded-xl border border-ink-100 bg-ink-50 p-4 text-xs text-ink-600">
         <p className="font-medium text-ink-800">{t(locale, "auth.demoAccounts")}</p>
         <p className="mt-1.5">
-          {t(locale, "auth.customer")}: <span className="font-mono">demo@veclous.com</span> /{" "}
+          {t(locale, "auth.customer")}: <span className="font-mono">demo@vecloes.com</span> /{" "}
           <span className="font-mono">Demo123!</span>
         </p>
         <p>
-          {t(locale, "auth.admin")}: <span className="font-mono">admin@veclous.com</span> /{" "}
+          {t(locale, "auth.admin")}: <span className="font-mono">admin@vecloes.com</span> /{" "}
           <span className="font-mono">Demo123!</span>
         </p>
       </div>

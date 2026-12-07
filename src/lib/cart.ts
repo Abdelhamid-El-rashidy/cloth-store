@@ -78,6 +78,6 @@ export const useCart = create<CartState>()(
         })),
       clear: () => set({ items: [] })
     }),
-    { name: "veclous-cart", skipHydration: true }
+    { name: "vecloes-cart", skipHydration: true }
   )
 );

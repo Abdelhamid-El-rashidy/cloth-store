@@ -76,6 +76,19 @@ export const productSchema = z.object({
     )
     .max(20)
     .optional(),
+  sizeGuide: z
+    .array(
+      z.object({
+        size: z.string().trim().min(1).max(20),
+        heightMin: z.coerce.number().int().min(100).max(230).optional().nullable(),
+        heightMax: z.coerce.number().int().min(100).max(230).optional().nullable(),
+        weightMin: z.coerce.number().int().min(20).max(250).optional().nullable(),
+        weightMax: z.coerce.number().int().min(20).max(250).optional().nullable(),
+        note: z.string().trim().max(120).optional().or(z.literal(""))
+      })
+    )
+    .max(20)
+    .optional(),
   images: z.array(z.string().trim().url()).min(1, "Add at least one image").max(10),
   categoryId: z.string().min(1, "Choose a category"),
   featured: z.boolean().optional(),

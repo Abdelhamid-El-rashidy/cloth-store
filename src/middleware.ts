@@ -7,7 +7,7 @@ const secret = new TextEncoder().encode(
 );
 
 export async function middleware(request: NextRequest) {
-  const token = request.cookies.get("veclous_session")?.value;
+  const token = request.cookies.get("vecloes_session")?.value;
   const loginUrl = new URL("/login?next=/admin", request.url);
 
   if (!token) return NextResponse.redirect(loginUrl);

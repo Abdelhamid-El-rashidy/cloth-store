@@ -1,98 +1,56 @@
 import Link from "next/link";
-import { Instagram, Twitter, Youtube } from "lucide-react";
+import { Instagram } from "lucide-react";
 import { t } from "@/lib/i18n/server";
 import type { Locale } from "@/lib/i18n/config";
 
-export function SiteFooter({ locale }: { locale: Locale }) {
-  const columns = [
-    {
-      title: t(locale, "footer.shop"),
-      links: [
-        { href: "/products", label: t(locale, "footer.allProducts") },
-        { href: "/products?sort=newest", label: t(locale, "footer.newArrivals") },
-        { href: "/categories/outerwear", label: t(locale, "footer.outerwear") },
-        { href: "/categories/accessories", label: t(locale, "footer.accessories") }
-      ]
-    },
-    {
-      title: t(locale, "footer.help"),
-      links: [
-        { href: "/orders", label: t(locale, "footer.trackOrder") },
-        { href: "/account", label: t(locale, "footer.myAccount") },
-        { href: "/products", label: t(locale, "footer.shippingReturns") },
-        { href: "/products", label: t(locale, "footer.sizeGuide") }
-      ]
-    },
-    {
-      title: t(locale, "footer.company"),
-      links: [
-        { href: "/products", label: t(locale, "footer.ourStory") },
-        { href: "/products", label: t(locale, "footer.sustainability") },
-        { href: "/products", label: t(locale, "footer.journal") },
-        { href: "/products", label: t(locale, "footer.careers") }
-      ]
-    }
-  ];
+function TikTokIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.3 0 .59.04.88.1V9.01a6.33 6.33 0 0 0-.88-.06 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.02-.06z" />
+    </svg>
+  );
+}
 
+export function SiteFooter({ locale }: { locale: Locale }) {
   return (
     <footer className="mt-24 border-t border-ink-100 bg-white">
-      <div className="container-page py-14">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
-          <div className="lg:col-span-2">
-            <Link href="/" className="font-display text-2xl font-semibold tracking-tight">
-              Veclous
+      <div className="container-page py-10">
+        <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
+          <div>
+            <Link href="/" className="flex items-center gap-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.webp" alt="Vecloes" className="h-9 w-9 rounded-full object-cover" />
+              <span className="font-display text-2xl font-semibold tracking-tight text-ink-800">Vecloes</span>
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-500">
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-500">
               {t(locale, "footer.blurb")}
             </p>
-            <div className="mt-6 flex items-center gap-3">
-              {[Instagram, Twitter, Youtube].map((Icon, index) => (
-                <span
-                  key={index}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-ink-200 text-ink-600"
-                >
-                  <Icon size={16} />
-                </span>
-              ))}
-            </div>
           </div>
 
-          {columns.map((column) => (
-            <div key={column.title}>
-              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-500">
-                {column.title}
-              </h3>
-              <ul className="mt-4 space-y-2.5">
-                {column.links.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-ink-600 transition hover:text-ink-900"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div className="flex items-center gap-3">
+            <a
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-200 text-ink-700 transition hover:border-ink-900 hover:text-ink-900"
+            >
+              <Instagram size={18} />
+            </a>
+            <a
+              href="https://www.tiktok.com/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="TikTok"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-200 text-ink-700 transition hover:border-ink-900 hover:text-ink-900"
+            >
+              <TikTokIcon size={18} />
+            </a>
+          </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-ink-100 pt-6 text-xs text-ink-500 sm:flex-row sm:items-center">
-          <p>
-            © {new Date().getFullYear()} Veclous. {t(locale, "footer.rights")}
-          </p>
-          <div className="flex gap-5">
-            <Link href="/products" className="hover:text-ink-900">
-              {t(locale, "footer.privacy")}
-            </Link>
-            <Link href="/products" className="hover:text-ink-900">
-              {t(locale, "footer.terms")}
-            </Link>
-            <Link href="/products" className="hover:text-ink-900">
-              {t(locale, "footer.accessibility")}
-            </Link>
-          </div>
+        <div className="mt-8 border-t border-ink-100 pt-5 text-xs text-ink-500">
+          <p>© {new Date().getFullYear()} Vecloes. {t(locale, "footer.rights")}</p>
         </div>
       </div>
     </footer>

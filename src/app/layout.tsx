@@ -10,11 +10,11 @@ import { dirFor } from "@/lib/i18n/config";
 
 export const metadata: Metadata = {
   title: {
-    default: "Veclous — Considered clothing, made to last",
-    template: "%s · Veclous"
+    default: "Vecloes — Considered clothing, made to last",
+    template: "%s · Vecloes"
   },
   description:
-    "Veclous is an Egyptian clothing studio offering considered essentials in lower-impact materials. Free shipping over EGP 2,500 across Egypt.",
+    "Vecloes is an Egyptian clothing studio offering considered essentials in lower-impact materials. Free shipping over EGP 2,500 across Egypt.",
   keywords: ["clothing", "fashion", "Egypt", "Cairo", "essentials", "online store"]
 };
 

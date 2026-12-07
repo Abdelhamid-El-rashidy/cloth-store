@@ -1,4 +1,4 @@
-// Veclous — e-commerce store schema
+// Vecloes — e-commerce store schema
 // SQLite for local development. Change provider to "postgresql" for production.
 // Note: SQLite does not support enums, so status/role columns are strings
 // validated at the application layer (see src/lib/constants.ts).
@@ -68,6 +68,7 @@ model Product {
   stock          Int      @default(0)
   sizes          String   @default("[]") // JSON array, e.g. ["S","M","L"]
   colors         String   @default("[]") // JSON array of {name, hex}
+  sizeGuide      String   @default("[]") // JSON: [{size,heightMin,heightMax,weightMin,weightMax,note}]
   featured       Boolean  @default(false)
   active         Boolean  @default(true)
   categoryId     String

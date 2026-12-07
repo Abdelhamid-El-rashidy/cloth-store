@@ -456,7 +456,7 @@ const products: SeedProduct[] = [
 ];
 
 async function main() {
-  console.log("🌱 Seeding Veclous database...");
+  console.log("🌱 Seeding Vecloes database...");
 
   // Reset (order matters for FK constraints)
   await prisma.orderItem.deleteMany();
@@ -473,8 +473,8 @@ async function main() {
 
   const admin = await prisma.user.create({
     data: {
-      email: "admin@veclous.com",
-      name: "Veclous Admin",
+      email: "admin@vecloes.com",
+      name: "Vecloes Admin",
       passwordHash: password,
       role: "ADMIN"
     }
@@ -482,7 +482,7 @@ async function main() {
 
   const demo = await prisma.user.create({
     data: {
-      email: "demo@veclous.com",
+      email: "demo@vecloes.com",
       name: "Nour Hassan",
       passwordHash: password,
       role: "CUSTOMER"
@@ -704,8 +704,8 @@ async function main() {
   console.log(
     `✅ Seeded ${categories.length} categories, ${products.length} products, ${reviewSeed.length} reviews.`
   );
-  console.log("   Admin:    admin@veclous.com / Demo123!");
-  console.log("   Customer: demo@veclous.com / Demo123!");
+  console.log("   Admin:    admin@vecloes.com / Demo123!");
+  console.log("   Customer: demo@vecloes.com / Demo123!");
 }
 
 main()

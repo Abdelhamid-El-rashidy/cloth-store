@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { parseColors, parseStringArray } from "@/lib/utils";
+import { parseColors, parseStringArray, parseSizeGuide } from "@/lib/utils";
 import { ProductForm } from "@/components/admin/product-form";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { getLocale, t } from "@/lib/i18n/server";
@@ -64,6 +64,7 @@ export default async function EditProductPage({ params }: { params: { id: string
           sizes: parseStringArray(product.sizes),
           colors: parseColors(product.colors),
           images: product.images.map((image) => image.url),
+          sizeGuide: parseSizeGuide(product.sizeGuide),
           categoryId: product.categoryId,
           featured: product.featured,
           active: product.active

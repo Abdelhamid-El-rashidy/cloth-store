@@ -8,13 +8,13 @@ export type PaymentAccount = {
 export type PaymentAccounts = Record<Exclude<PaymentChannel, "COD">, PaymentAccount>;
 
 const PLACEHOLDERS: PaymentAccounts = {
-  INSTAPAY: { number: "01000000000", name: "Veclous" },
-  VODAFONE_CASH: { number: "01000000000", name: "Veclous" },
-  ETISALAT_CASH: { number: "01100000000", name: "Veclous" }
+  INSTAPAY: { number: "01000000000", name: "Vecloes" },
+  VODAFONE_CASH: { number: "01000000000", name: "Vecloes" },
+  ETISALAT_CASH: { number: "01100000000", name: "Vecloes" }
 };
 
 export function getPaymentAccounts(): PaymentAccounts {
-  const name = process.env.PAYMENT_ACCOUNT_NAME?.trim() || "Veclous";
+  const name = process.env.PAYMENT_ACCOUNT_NAME?.trim() || "Vecloes";
   return {
     INSTAPAY: {
       name,

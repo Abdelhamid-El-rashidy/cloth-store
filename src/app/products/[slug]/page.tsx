@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { Leaf, RotateCcw, Truck } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { parseColors, parseStringArray, initials, truncate, formatDate } from "@/lib/utils";
+import { parseColors, parseStringArray, parseSizeGuide, initials, truncate, formatDate } from "@/lib/utils";
 import { ProductGallery } from "@/components/product-gallery";
 import { AddToCart } from "@/components/add-to-cart";
 import { WishlistButton } from "@/components/wishlist-button";
@@ -84,6 +84,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
   const categoryName = localizeCategoryName(product.category.slug, product.category.name, locale);
   const sizes = parseStringArray(product.sizes);
   const colors = parseColors(product.colors);
+  const sizeGuide = parseSizeGuide(product.sizeGuide);
   const details = localizeDetails(product.slug, parseStringArray(product.details), locale);
   const reviewCount = product.reviews.length;
   const rating = reviewCount
@@ -170,7 +171,9 @@ export default async function ProductPage({ params }: { params: { slug: string }
                 image: product.images[0]?.url ?? "",
                 stock: product.stock,
                 sizes,
-                colors
+                colors,
+                categorySlug: product.category.slug,
+                sizeGuide
               }}
             />
           </div>
