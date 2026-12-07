@@ -9,11 +9,13 @@ import {
 import { prisma } from "@/lib/prisma";
 import { formatPrice } from "@/lib/money";
 import { formatDate } from "@/lib/utils";
+import { getLocale, t } from "@/lib/i18n/server";
 import { OrderStatusBadge } from "@/components/order-status-badge";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
+  const locale = getLocale();
   const [revenueAgg, orderCount, productCount, customerCount, recentOrders, lowStock] =
     await Promise.all([
       prisma.order.aggregate({
@@ -55,21 +57,43 @@ export default async function AdminDashboardPage() {
   const revenue = revenueAgg._sum.total ?? 0;
 
   const stats = [
-    { label: "Revenue", value: formatPrice(revenue), icon: DollarSign, hint: "Paid orders" },
-    { label: "Orders", value: String(orderCount), icon: ShoppingCart, hint: "All time" },
-    { label: "Products", value: String(productCount), icon: Package, hint: "Active" },
-    { label: "Customers", value: String(customerCount), icon: Users, hint: "Registered" }
+    {
+      label: t(locale, "admin.revenue"),
+      value: formatPrice(revenue),
+      icon: DollarSign,
+      hint: t(locale, "admin.paidOrders")
+    },
+    {
+      label: t(locale, "admin.orders"),
+      value: String(orderCount),
+      icon: ShoppingCart,
+      hint: t(locale, "admin.allTime")
+    },
+    {
+      label: t(locale, "admin.products"),
+      value: String(productCount),
+      icon: Package,
+      hint: t(locale, "admin.active")
+    },
+    {
+      label: t(locale, "admin.customers"),
+      value: String(customerCount),
+      icon: Users,
+      hint: t(locale, "admin.registered")
+    }
   ];
 
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl font-semibold tracking-tight">Dashboard</h1>
-          <p className="mt-1 text-sm text-ink-500">An overview of your store performance.</p>
+          <h1 className="font-display text-3xl font-semibold tracking-tight">
+            {t(locale, "admin.dashboard")}
+          </h1>
+          <p className="mt-1 text-sm text-ink-500">{t(locale, "admin.dashboardSubtitle")}</p>
         </div>
         <Link href="/admin/products/new" className="btn-primary px-4 py-2.5 text-sm">
-          Add product
+          {t(locale, "admin.addProduct")}
         </Link>
       </div>
 
@@ -89,13 +113,15 @@ export default async function AdminDashboardPage() {
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
         <div className="rounded-2xl border border-ink-100 bg-white">
           <div className="flex items-center justify-between border-b border-ink-100 px-5 py-4">
-            <h2 className="font-display text-lg font-semibold">Recent orders</h2>
+            <h2 className="font-display text-lg font-semibold">
+              {t(locale, "admin.recentOrders")}
+            </h2>
             <Link href="/admin/orders" className="text-xs link-underline">
-              View all
+              {t(locale, "common.viewAll")}
             </Link>
           </div>
           {recentOrders.length === 0 ? (
-            <p className="p-6 text-sm text-ink-500">No orders yet.</p>
+            <p className="p-6 text-sm text-ink-500">{t(locale, "admin.noOrdersYet")}</p>
           ) : (
             <div className="divide-y divide-ink-100">
               {recentOrders.map((order) => {
@@ -110,8 +136,8 @@ export default async function AdminDashboardPage() {
                         {order.orderNumber}
                       </Link>
                       <p className="truncate text-xs text-ink-400">
-                        {order.email} · {items} item{items !== 1 ? "s" : ""} ·{" "}
-                        {formatDate(order.createdAt)}
+                        {order.email} · {t(locale, "common.items", { count: items })} ·{" "}
+                        {formatDate(order.createdAt, locale)}
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-3">
@@ -128,10 +154,10 @@ export default async function AdminDashboardPage() {
         <div className="space-y-4">
           <div className="rounded-2xl border border-ink-100 bg-white">
             <div className="border-b border-ink-100 px-5 py-4">
-              <h2 className="font-display text-lg font-semibold">Low stock</h2>
+              <h2 className="font-display text-lg font-semibold">{t(locale, "admin.lowStock")}</h2>
             </div>
             {lowStock.length === 0 ? (
-              <p className="p-5 text-sm text-ink-500">Everything is well stocked.</p>
+              <p className="p-5 text-sm text-ink-500">{t(locale, "admin.wellStocked")}</p>
             ) : (
               <div className="divide-y divide-ink-100">
                 {lowStock.map((product) => (
@@ -154,7 +180,7 @@ export default async function AdminDashboardPage() {
                       <p className="truncate text-sm">{product.name}</p>
                     </div>
                     <span className="shrink-0 text-xs font-medium text-red-600">
-                      {product.stock} left
+                      {t(locale, "admin.left", { count: product.stock })}
                     </span>
                   </Link>
                 ))}
@@ -164,10 +190,12 @@ export default async function AdminDashboardPage() {
 
           <div className="rounded-2xl border border-ink-100 bg-white">
             <div className="border-b border-ink-100 px-5 py-4">
-              <h2 className="font-display text-lg font-semibold">Top sellers</h2>
+              <h2 className="font-display text-lg font-semibold">
+                {t(locale, "admin.topSellers")}
+              </h2>
             </div>
             {topGroups.length === 0 ? (
-              <p className="p-5 text-sm text-ink-500">No sales data yet.</p>
+              <p className="p-5 text-sm text-ink-500">{t(locale, "admin.noSalesData")}</p>
             ) : (
               <div className="divide-y divide-ink-100">
                 {topGroups.map((group) => {
@@ -181,7 +209,7 @@ export default async function AdminDashboardPage() {
                     >
                       <p className="truncate text-sm">{product.name}</p>
                       <span className="shrink-0 text-xs text-ink-500">
-                        {group._sum.quantity} sold
+                        {t(locale, "admin.sold", { count: group._sum.quantity ?? 0 })}
                       </span>
                     </Link>
                   );
@@ -193,16 +221,16 @@ export default async function AdminDashboardPage() {
       </div>
 
       <div className="mt-6 rounded-2xl border border-ink-100 bg-white p-5">
-        <h2 className="font-display text-lg font-semibold">Quick actions</h2>
+        <h2 className="font-display text-lg font-semibold">{t(locale, "admin.quickActions")}</h2>
         <div className="mt-4 grid gap-2 sm:grid-cols-3">
           <Link href="/admin/products/new" className="flex items-center justify-between rounded-lg border border-ink-100 px-4 py-3 text-sm hover:border-ink-900">
-            Add a product <ArrowUpRight size={15} />
+            {t(locale, "admin.addAProduct")} <ArrowUpRight size={15} />
           </Link>
           <Link href="/admin/orders" className="flex items-center justify-between rounded-lg border border-ink-100 px-4 py-3 text-sm hover:border-ink-900">
-            Fulfil orders <ArrowUpRight size={15} />
+            {t(locale, "admin.fulfilOrders")} <ArrowUpRight size={15} />
           </Link>
           <Link href="/admin/categories" className="flex items-center justify-between rounded-lg border border-ink-100 px-4 py-3 text-sm hover:border-ink-900">
-            Manage categories <ArrowUpRight size={15} />
+            {t(locale, "admin.manageCategories")} <ArrowUpRight size={15} />
           </Link>
         </div>
       </div>

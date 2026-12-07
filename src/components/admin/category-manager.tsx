@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
 import { DeleteButton } from "./delete-button";
+import { useI18n } from "@/components/i18n/i18n-provider";
 
 type Category = {
   id: string;
@@ -16,6 +17,7 @@ type Category = {
 
 export function CategoryManager({ categories }: { categories: Category[] }) {
   const router = useRouter();
+  const { t } = useI18n();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
@@ -38,13 +40,13 @@ export function CategoryManager({ categories }: { categories: Category[] }) {
       });
       const result = await res.json();
       if (!res.ok) {
-        setError(result.error ?? "Could not create category.");
+        setError(result.error ?? t("admin.couldNotCreateCategory"));
         return;
       }
       form.reset();
       router.refresh();
     } catch {
-      setError("Network error. Please try again.");
+      setError(t("admin.networkTryAgain"));
     } finally {
       setPending(false);
     }
@@ -71,20 +73,22 @@ export function CategoryManager({ categories }: { categories: Category[] }) {
             <div className="min-w-0 flex-1">
               <p className="text-sm font-medium">{category.name}</p>
               <p className="truncate text-xs text-ink-400">
-                /{category.slug} · {category.productCount} product
-                {category.productCount !== 1 ? "s" : ""}
+                {t("admin.slugProducts", {
+                  slug: category.slug,
+                  count: category.productCount
+                })}
               </p>
             </div>
             <DeleteButton
               endpoint={`/api/admin/categories/${category.id}`}
-              label="Delete"
-              confirmText={`Delete the "${category.name}" category?`}
+              label={t("admin.delete")}
+              confirmText={t("admin.deleteCategoryConfirm", { name: category.name })}
             />
           </div>
         ))}
         {categories.length === 0 && (
           <p className="rounded-2xl border border-dashed border-ink-200 p-8 text-center text-sm text-ink-500">
-            No categories yet. Add your first one.
+            {t("admin.noCategories")}
           </p>
         )}
       </div>
@@ -93,34 +97,40 @@ export function CategoryManager({ categories }: { categories: Category[] }) {
         onSubmit={handleSubmit}
         className="h-fit rounded-2xl border border-ink-100 bg-white p-5"
       >
-        <h2 className="font-display text-lg font-semibold">Add category</h2>
+        <h2 className="font-display text-lg font-semibold">{t("admin.addCategory")}</h2>
         <div className="mt-4 space-y-3">
           <div>
             <label className="label" htmlFor="name">
-              Name
+              {t("admin.name")}
             </label>
-            <input id="name" name="name" required className="input" placeholder="Knitwear" />
+            <input
+              id="name"
+              name="name"
+              required
+              className="input"
+              placeholder={t("admin.namePlaceholder")}
+            />
           </div>
           <div>
             <label className="label" htmlFor="description">
-              Description
+              {t("admin.description")}
             </label>
             <textarea
               id="description"
               name="description"
               className="input min-h-[70px] resize-y"
-              placeholder="Soft layers for cooler days."
+              placeholder={t("admin.descriptionPlaceholder")}
             />
           </div>
           <div>
             <label className="label" htmlFor="image">
-              Image URL
+              {t("admin.imageUrl")}
             </label>
             <input id="image" name="image" className="input" placeholder="https://…" />
           </div>
           {error && <p className="text-sm text-red-600">{error}</p>}
           <button type="submit" className="btn-primary w-full" disabled={pending}>
-            <Plus size={16} /> {pending ? "Adding…" : "Add category"}
+            <Plus size={16} /> {pending ? t("admin.adding") : t("admin.addCategory")}
           </button>
         </div>
       </form>

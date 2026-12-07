@@ -3,11 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
-import {
-  ORDER_STATUSES,
-  ORDER_STATUS_LABELS,
-  PAYMENT_STATUSES
-} from "@/lib/constants";
+import { ORDER_STATUSES, PAYMENT_STATUSES } from "@/lib/constants";
+import { useI18n } from "@/components/i18n/i18n-provider";
 
 export function OrderStatusForm({
   orderId,
@@ -19,6 +16,7 @@ export function OrderStatusForm({
   paymentStatus: string;
 }) {
   const router = useRouter();
+  const { t } = useI18n();
   const [nextStatus, setNextStatus] = useState(status);
   const [nextPayment, setNextPayment] = useState(paymentStatus);
   const [pending, setPending] = useState(false);
@@ -38,13 +36,13 @@ export function OrderStatusForm({
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error ?? "Could not update order.");
+        setError(data.error ?? t("admin.couldNotUpdateOrder"));
         return;
       }
-      setMessage("Order updated.");
+      setMessage(t("admin.orderUpdated"));
       router.refresh();
     } catch {
-      setError("Network error.");
+      setError(t("admin.networkError"));
     } finally {
       setPending(false);
     }
@@ -54,7 +52,7 @@ export function OrderStatusForm({
     <form onSubmit={handleSubmit} className="space-y-3">
       <div>
         <label className="label" htmlFor="status">
-          Order status
+          {t("admin.orderStatus")}
         </label>
         <select
           id="status"
@@ -64,14 +62,14 @@ export function OrderStatusForm({
         >
           {ORDER_STATUSES.map((value) => (
             <option key={value} value={value}>
-              {ORDER_STATUS_LABELS[value]}
+              {t(`status.${value}`)}
             </option>
           ))}
         </select>
       </div>
       <div>
         <label className="label" htmlFor="paymentStatus">
-          Payment status
+          {t("admin.paymentStatus")}
         </label>
         <select
           id="paymentStatus"
@@ -81,7 +79,7 @@ export function OrderStatusForm({
         >
           {PAYMENT_STATUSES.map((value) => (
             <option key={value} value={value}>
-              {value.charAt(0) + value.slice(1).toLowerCase()}
+              {t(`paymentStatus.${value}`)}
             </option>
           ))}
         </select>
@@ -93,11 +91,9 @@ export function OrderStatusForm({
       )}
       {error && <p className="text-sm text-red-600">{error}</p>}
       <button type="submit" className="btn-primary w-full" disabled={pending}>
-        {pending ? "Updating…" : "Update order"}
+        {pending ? t("admin.updating") : t("admin.updateOrder")}
       </button>
-      <p className="text-xs text-ink-400">
-        Cancelling an order restocks its items and refunds paid orders automatically.
-      </p>
+      <p className="text-xs text-ink-400">{t("admin.cancelNote")}</p>
     </form>
   );
 }

@@ -4,11 +4,12 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/components/i18n/i18n-provider";
 
 export function DeleteButton({
   endpoint,
-  label = "Delete",
-  confirmText = "Are you sure? This cannot be undone.",
+  label,
+  confirmText,
   redirectTo,
   className
 }: {
@@ -19,16 +20,17 @@ export function DeleteButton({
   className?: string;
 }) {
   const router = useRouter();
+  const { t } = useI18n();
   const [pending, setPending] = useState(false);
 
   async function handleDelete() {
-    if (!window.confirm(confirmText)) return;
+    if (!window.confirm(confirmText ?? t("admin.deleteConfirmDefault"))) return;
     setPending(true);
     try {
       const res = await fetch(endpoint, { method: "DELETE" });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        window.alert(data.error ?? "Could not delete.");
+        window.alert(data.error ?? t("admin.couldNotDelete"));
         return;
       }
       if (redirectTo) {
@@ -50,7 +52,7 @@ export function DeleteButton({
         className
       )}
     >
-      <Trash2 size={14} /> {pending ? "Deleting…" : label}
+      <Trash2 size={14} /> {pending ? t("admin.deleting") : (label ?? t("admin.delete"))}
     </button>
   );
 }

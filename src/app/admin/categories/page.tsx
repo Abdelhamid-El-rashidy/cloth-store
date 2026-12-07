@@ -1,9 +1,11 @@
 import { prisma } from "@/lib/prisma";
 import { CategoryManager } from "@/components/admin/category-manager";
+import { getLocale, t } from "@/lib/i18n/server";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminCategoriesPage() {
+  const locale = getLocale();
   const categories = await prisma.category.findMany({
     include: { _count: { select: { products: true } } },
     orderBy: { name: "asc" }
@@ -12,9 +14,11 @@ export default async function AdminCategoriesPage() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="font-display text-3xl font-semibold tracking-tight">Categories</h1>
+        <h1 className="font-display text-3xl font-semibold tracking-tight">
+          {t(locale, "admin.categories")}
+        </h1>
         <p className="mt-1 text-sm text-ink-500">
-          Organise your catalog into shoppable collections.
+          {t(locale, "admin.categoriesSubtitle")}
         </p>
       </div>
 

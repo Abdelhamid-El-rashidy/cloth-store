@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { formatPrice } from "@/lib/money";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { cn } from "@/lib/utils";
+import { getLocale, t } from "@/lib/i18n/server";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +13,7 @@ export default async function AdminProductsPage({
 }: {
   searchParams: { q?: string | string[] };
 }) {
+  const locale = getLocale();
   const query = typeof searchParams.q === "string" ? searchParams.q.trim() : "";
 
   const products = await prisma.product.findMany({
@@ -34,39 +36,45 @@ export default async function AdminProductsPage({
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl font-semibold tracking-tight">Products</h1>
-          <p className="mt-1 text-sm text-ink-500">{products.length} products in your catalog.</p>
+          <h1 className="font-display text-3xl font-semibold tracking-tight">
+            {t(locale, "admin.products")}
+          </h1>
+          <p className="mt-1 text-sm text-ink-500">
+            {t(locale, "admin.productsInCatalog", { count: products.length })}
+          </p>
         </div>
         <Link href="/admin/products/new" className="btn-primary px-4 py-2.5 text-sm">
-          <Plus size={16} /> Add product
+          <Plus size={16} /> {t(locale, "admin.addProduct")}
         </Link>
       </div>
 
       <form action="/admin/products" className="relative mt-6 max-w-sm">
         <Search
           size={16}
-          className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400"
+          className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-ink-400"
         />
         <input
           name="q"
           defaultValue={query}
-          placeholder="Search by name or SKU…"
-          className="input pl-10"
+          placeholder={t(locale, "admin.searchProducts")}
+          className="input ps-10"
         />
       </form>
 
       <div className="mt-5 overflow-hidden rounded-2xl border border-ink-100 bg-white">
         <div className="hidden grid-cols-[2.4fr_1fr_0.8fr_0.6fr_1fr_auto] gap-4 border-b border-ink-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-ink-400 md:grid">
-          <span>Product</span>
-          <span>Category</span>
-          <span>Price</span>
-          <span>Stock</span>
-          <span>Status</span>
-          <span className="text-right">Actions</span>
+          <span>{t(locale, "admin.product")}</span>
+          <span>{t(locale, "admin.category")}</span>
+          <span>{t(locale, "admin.price")}</span>
+          <span>{t(locale, "admin.stock")}</span>
+          <span>{t(locale, "common.status")}</span>
+          <span className="text-end">{t(locale, "admin.actions")}</span>
         </div>
 
         {products.length === 0 ? (
-          <p className="p-8 text-center text-sm text-ink-500">No products found.</p>
+          <p className="p-8 text-center text-sm text-ink-500">
+            {t(locale, "admin.noProductsFound")}
+          </p>
         ) : (
           <div className="divide-y divide-ink-100">
             {products.map((product) => (
@@ -118,10 +126,12 @@ export default async function AdminProductsPage({
                         : "bg-ink-100 text-ink-500"
                     )}
                   >
-                    {product.active ? "Active" : "Draft"}
+                    {product.active ? t(locale, "admin.active") : t(locale, "admin.draft")}
                   </span>
                   {product.featured && (
-                    <span className="badge bg-clay-100 text-clay-700">Featured</span>
+                    <span className="badge bg-clay-100 text-clay-700">
+                      {t(locale, "admin.featured")}
+                    </span>
                   )}
                 </div>
 
@@ -130,11 +140,11 @@ export default async function AdminProductsPage({
                     href={`/admin/products/${product.id}`}
                     className="rounded-lg px-2.5 py-1.5 text-xs text-ink-600 transition hover:bg-ink-100 hover:text-ink-900"
                   >
-                    Edit
+                    {t(locale, "admin.edit")}
                   </Link>
                   <DeleteButton
                     endpoint={`/api/admin/products/${product.id}`}
-                    confirmText={`Delete "${product.name}"? This cannot be undone.`}
+                    confirmText={t(locale, "admin.deleteProductConfirm", { name: product.name })}
                   />
                 </div>
               </div>

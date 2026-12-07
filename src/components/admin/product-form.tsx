@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { useI18n } from "@/components/i18n/i18n-provider";
 
 export type ProductFormInitial = {
   id: string;
@@ -30,6 +31,7 @@ export function ProductForm({
   initial?: ProductFormInitial;
 }) {
   const router = useRouter();
+  const { t } = useI18n();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
@@ -92,13 +94,13 @@ export function ProductForm({
       );
       const result = await res.json();
       if (!res.ok) {
-        setError(result.error ?? "Could not save product.");
+        setError(result.error ?? t("admin.couldNotSaveProduct"));
         return;
       }
       router.push("/admin/products");
       router.refresh();
     } catch {
-      setError("Network error. Please try again.");
+      setError(t("admin.networkTryAgain"));
     } finally {
       setPending(false);
     }
@@ -108,11 +110,11 @@ export function ProductForm({
     <form onSubmit={handleSubmit} className="grid gap-6 lg:grid-cols-[1fr_340px]">
       <div className="space-y-5">
         <section className="rounded-2xl border border-ink-100 bg-white p-5">
-          <h2 className="font-display text-lg font-semibold">Basic details</h2>
+          <h2 className="font-display text-lg font-semibold">{t("admin.basicDetails")}</h2>
           <div className="mt-4 space-y-4">
             <div>
               <label className="label" htmlFor="name">
-                Product name
+                {t("admin.productName")}
               </label>
               <input
                 id="name"
@@ -120,27 +122,25 @@ export function ProductForm({
                 required
                 defaultValue={initial?.name}
                 className="input"
-                placeholder="Essential Organic Cotton Tee"
+                placeholder={t("admin.productNamePlaceholder")}
               />
             </div>
             <div>
               <label className="label" htmlFor="slug">
-                URL slug (optional)
+                {t("admin.slugOptional")}
               </label>
               <input
                 id="slug"
                 name="slug"
                 defaultValue={initial?.slug}
                 className="input"
-                placeholder="essential-organic-cotton-tee"
+                placeholder={t("admin.slugPlaceholder")}
               />
-              <p className="mt-1 text-xs text-ink-400">
-                Leave blank to generate from the product name.
-              </p>
+              <p className="mt-1 text-xs text-ink-400">{t("admin.slugHint")}</p>
             </div>
             <div>
               <label className="label" htmlFor="description">
-                Description
+                {t("admin.description")}
               </label>
               <textarea
                 id="description"
@@ -152,24 +152,24 @@ export function ProductForm({
             </div>
             <div>
               <label className="label" htmlFor="details">
-                Details & care (one per line)
+                {t("admin.detailsCare")}
               </label>
               <textarea
                 id="details"
                 name="details"
                 defaultValue={initial?.details.join("\n")}
                 className="input min-h-[110px] resize-y"
-                placeholder={"100% organic cotton\nMachine wash cold"}
+                placeholder={t("admin.detailsPlaceholder")}
               />
             </div>
           </div>
         </section>
 
         <section className="rounded-2xl border border-ink-100 bg-white p-5">
-          <h2 className="font-display text-lg font-semibold">Media</h2>
+          <h2 className="font-display text-lg font-semibold">{t("admin.media")}</h2>
           <div className="mt-4">
             <label className="label" htmlFor="images">
-              Image URLs (one per line)
+              {t("admin.imageUrls")}
             </label>
             <textarea
               id="images"
@@ -177,39 +177,37 @@ export function ProductForm({
               required
               defaultValue={initial?.images.join("\n")}
               className="input min-h-[100px] resize-y font-mono text-xs"
-              placeholder="https://images.unsplash.com/photo-…?auto=format&fit=crop&w=1200&q=80"
+              placeholder={t("admin.imageUrlsPlaceholder")}
             />
-            <p className="mt-1 text-xs text-ink-400">
-              First image is used as the primary product image.
-            </p>
+            <p className="mt-1 text-xs text-ink-400">{t("admin.imageUrlsHint")}</p>
           </div>
         </section>
 
         <section className="rounded-2xl border border-ink-100 bg-white p-5">
-          <h2 className="font-display text-lg font-semibold">Variants</h2>
+          <h2 className="font-display text-lg font-semibold">{t("admin.variants")}</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
               <label className="label" htmlFor="sizes">
-                Sizes (comma separated)
+                {t("admin.sizes")}
               </label>
               <input
                 id="sizes"
                 name="sizes"
                 defaultValue={initial?.sizes.join(", ")}
                 className="input"
-                placeholder="S, M, L, XL"
+                placeholder={t("admin.sizesPlaceholder")}
               />
             </div>
             <div>
               <label className="label" htmlFor="colors">
-                Colors (Name:#hex per line)
+                {t("admin.colors")}
               </label>
               <textarea
                 id="colors"
                 name="colors"
                 defaultValue={initial?.colors.map((c) => `${c.name}:${c.hex}`).join("\n")}
                 className="input min-h-[80px] resize-y font-mono text-xs"
-                placeholder={"Bone:#e8e2d8\nBlack:#1c1b19"}
+                placeholder={t("admin.colorsPlaceholder")}
               />
             </div>
           </div>
@@ -218,11 +216,11 @@ export function ProductForm({
 
       <div className="space-y-5">
         <section className="rounded-2xl border border-ink-100 bg-white p-5">
-          <h2 className="font-display text-lg font-semibold">Pricing & stock</h2>
+          <h2 className="font-display text-lg font-semibold">{t("admin.pricingStock")}</h2>
           <div className="mt-4 space-y-4">
             <div>
               <label className="label" htmlFor="price">
-                Price (EGP)
+                {t("admin.priceEgp")}
               </label>
               <input
                 id="price"
@@ -238,7 +236,7 @@ export function ProductForm({
             </div>
             <div>
               <label className="label" htmlFor="compareAtPrice">
-                Compare-at price (optional)
+                {t("admin.compareAtPrice")}
               </label>
               <input
                 id="compareAtPrice"
@@ -255,7 +253,7 @@ export function ProductForm({
             </div>
             <div>
               <label className="label" htmlFor="sku">
-                SKU
+                {t("admin.sku")}
               </label>
               <input
                 id="sku"
@@ -268,7 +266,7 @@ export function ProductForm({
             </div>
             <div>
               <label className="label" htmlFor="stock">
-                Stock
+                {t("admin.stock")}
               </label>
               <input
                 id="stock"
@@ -282,7 +280,7 @@ export function ProductForm({
             </div>
             <div>
               <label className="label" htmlFor="categoryId">
-                Category
+                {t("admin.category")}
               </label>
               <select
                 id="categoryId"
@@ -291,7 +289,7 @@ export function ProductForm({
                 defaultValue={initial?.categoryId}
                 className="input"
               >
-                <option value="">Select a category</option>
+                <option value="">{t("admin.selectCategory")}</option>
                 {categories.map((category) => (
                   <option key={category.id} value={category.id}>
                     {category.name}
@@ -303,7 +301,7 @@ export function ProductForm({
         </section>
 
         <section className="rounded-2xl border border-ink-100 bg-white p-5">
-          <h2 className="font-display text-lg font-semibold">Visibility</h2>
+          <h2 className="font-display text-lg font-semibold">{t("admin.visibility")}</h2>
           <div className="mt-4 space-y-3 text-sm">
             <label className="flex items-center gap-2.5">
               <input
@@ -312,7 +310,7 @@ export function ProductForm({
                 defaultChecked={initial?.active ?? true}
                 className="h-4 w-4 rounded border-ink-300"
               />
-              Active (visible in store)
+              {t("admin.activeVisible")}
             </label>
             <label className="flex items-center gap-2.5">
               <input
@@ -321,7 +319,7 @@ export function ProductForm({
                 defaultChecked={initial?.featured ?? false}
                 className="h-4 w-4 rounded border-ink-300"
               />
-              Featured on homepage
+              {t("admin.featuredHomepage")}
             </label>
           </div>
         </section>
@@ -330,10 +328,14 @@ export function ProductForm({
 
         <div className="flex flex-col gap-2">
           <button type="submit" className="btn-primary w-full" disabled={pending}>
-            {pending ? "Saving…" : isEdit ? "Save changes" : "Create product"}
+            {pending
+              ? t("common.saving")
+              : isEdit
+                ? t("admin.saveChanges")
+                : t("admin.createProduct")}
           </button>
           <Link href="/admin/products" className="btn-secondary w-full">
-            Cancel
+            {t("common.cancel")}
           </Link>
         </div>
       </div>
