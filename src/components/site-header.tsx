@@ -70,7 +70,7 @@ export function SiteHeader({ user }: { user: PublicUser | null }) {
             </button>
             <Link href="/" className="flex items-center gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.webp" alt="Vecloes" className="h-9 w-9 rounded-full object-cover" />
+              <img src="/logo.png" alt="Vecloes" className="h-9 w-9 rounded-full object-cover" />
               <span className="font-display text-2xl font-semibold tracking-tight text-ink-800">Vecloes</span>
             </Link>
           </div>
@@ -194,7 +194,7 @@ export function SiteHeader({ user }: { user: PublicUser | null }) {
             <div className="flex items-center justify-between">
               <Link href="/" className="flex items-center gap-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/logo.webp" alt="Vecloes" className="h-8 w-8 rounded-full object-cover" />
+                <img src="/logo.png" alt="Vecloes" className="h-8 w-8 rounded-full object-cover" />
                 <span className="font-display text-2xl font-semibold text-ink-800">Vecloes</span>
               </Link>
               <button

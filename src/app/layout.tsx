@@ -14,8 +14,13 @@ export const metadata: Metadata = {
     template: "%s · Vecloes"
   },
   description:
-    "Vecloes is an Egyptian clothing studio offering considered essentials in lower-impact materials. Free shipping over EGP 2,500 across Egypt.",
-  keywords: ["clothing", "fashion", "Egypt", "Cairo", "essentials", "online store"]
+    "Vecloes is an Egyptian clothing studio offering considered essentials, designed in Cairo and made to last.",
+  keywords: ["clothing", "fashion", "Egypt", "Cairo", "essentials", "online store"],
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+    shortcut: "/logo.png"
+  }
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

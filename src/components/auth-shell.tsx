@@ -15,7 +15,7 @@ export function AuthShell({
         <div className="p-6 sm:p-10">
           <div className="flex items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.webp" alt="Vecloes" className="h-9 w-9 rounded-full object-cover" />
+            <img src="/logo.png" alt="Vecloes" className="h-9 w-9 rounded-full object-cover" />
             <p className="font-display text-2xl font-semibold text-ink-800">Vecloes</p>
           </div>
           <h1 className="mt-8 font-display text-3xl font-semibold tracking-tight">{title}</h1>

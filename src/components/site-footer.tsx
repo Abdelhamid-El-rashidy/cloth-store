@@ -19,7 +19,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <div>
             <Link href="/" className="flex items-center gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.webp" alt="Vecloes" className="h-9 w-9 rounded-full object-cover" />
+              <img src="/logo.png" alt="Vecloes" className="h-9 w-9 rounded-full object-cover" />
               <span className="font-display text-2xl font-semibold tracking-tight text-ink-800">Vecloes</span>
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-500">

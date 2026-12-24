@@ -1,15 +1,14 @@
 // Vecloes — e-commerce store schema
-// SQLite for local development. Change provider to "postgresql" for production.
-// Note: SQLite does not support enums, so status/role columns are strings
-// validated at the application layer (see src/lib/constants.ts).
+// PostgreSQL (Neon). Use pooled DATABASE_URL for the app and DIRECT_URL for migrations.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model User {
